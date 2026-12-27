@@ -1,0 +1,35 @@
+{
+  "build": {
+    "repo": "https://github.com/manofmanyweb/2027-dashboard",
+    "short": "manofmany.com/2027-dashboard"
+  },
+  "data": {
+    "board": [
+      "https://manofmany.com/wp-content/uploads/2019/05/Surfing-Mobility-Exercises-600x400.jpg",
+      "https://manofmany.com/wp-content/uploads/2026/10/pexels-miguel-cuenca-67882473-39176785-600x400.jpg",
+      "https://manofmany.com/wp-content/uploads/2015/06/Movement-600x400.jpg"
+    ],
+    "latest": [
+      {
+        "title": "10 Best Style and Fashion Moments of 2026",
+        "url": "https://manofmany.com/style/best-style-fashion-articles-2026",
+        "img": "https://manofmany.com/wp-content/uploads/2026/05/Bottega-Veneta-Orbit-2-600x400.jpg"
+      },
+      {
+        "title": "10 Best Co-Op Games to Play With Your Partner",
+        "url": "https://manofmany.com/entertainment/gaming/best-co-op-games-for-couples",
+        "img": "https://manofmany.com/wp-content/uploads/2026/08/IKEA-XBOX-YXSTABY-Collection-1-600x400.jpg"
+      },
+      {
+        "title": "10 Best Drinks Releases and Stories of 2026",
+        "url": "https://manofmany.com/culture/drinks/best-drinks-2026",
+        "img": "https://manofmany.com/wp-content/uploads/2026/05/7-Best-New-Whiskeys-of-2026-600x400.jpg"
+      },
+      {
+        "title": "10 Most Read Man of Many Articles of 2026",
+        "url": "https://manofmany.com/culture/most-read-articles-2026",
+        "img": "https://manofmany.com/wp-content/uploads/2025/12/Alef-Aeronautics-Car-2-600x400.png"
+      }
+    ]
+  }
+}

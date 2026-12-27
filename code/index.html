@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-look="white" data-type="tall">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Make your own 2027 dashboard</title>
+<meta name="description" content="Pick your goals, habits and colours, and save a 2027 dashboard that’s yours. Free from Man of Many.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="2027">
+<meta name="theme-color" content="#EDEDED">
+/*HEAD*/
+<style>/*CSS*/</style>
+</head>
+<body>
+<div id="air" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="bar">
+  <a class="logo" href="https://manofmany.com/" aria-label="Man of Many"></a>
+  <nav id="tabs" aria-label="Dashboard"></nav>
+  <p id="minis"></p>
+  <button id="mode" type="button" role="switch" aria-label="Dark mode" title="Light or dark"><i aria-hidden="true"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.500a4.500 4.500 0 100 9 4.500 4.500 0 000-9M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.500A8 8 0 119.500 4.500a6.500 6.500 0 0010 10"/></svg></button>
+  <button id="keepit" type="button" class="solid">Save</button>
+  <button id="more" type="button" aria-label="Menu" aria-haspopup="dialog" title="Menu"><i aria-hidden="true"></i></button>
+</header>
+
+<main>
+  <p id="notice" hidden></p>
+
+  <section id="gate">
+    <h1>Make your own 2027 dashboard</h1>
+    <p class="lead">One dashboard for your goals, habits, week and tasks. Answer a few quick questions and it’s ready to use and yours to download. <b id="togo" hidden></b></p>
+    <form id="join" novalidate>
+      <div class="steps" aria-hidden="true"></div>
+      <fieldset data-step="0"><legend>Who’s it for?</legend>
+        <button type="button" id="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button><p class="or" id="or"><span>or</span></p>
+        <input id="name" type="text" maxlength="24" autocomplete="given-name" placeholder="First name" aria-label="First name">
+        <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email">
+        <input name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
+        <div id="human"></div>
+        <p class="small">Free, and what you add once it’s open stays on your device. By continuing you agree to get the Man of Many newsletter. Unsubscribe at any time. <span id="googlenote">Continuing with Google also makes you a free Man of Many account.</span> <a href="https://manofmany.com/terms">Terms</a> and <a href="https://manofmany.com/privacy-policy">privacy policy</a>.</p></fieldset>
+      <fieldset data-step="1" hidden><legend>Pick your look</legend><div class="types"></div><div class="looks"></div><div class="accents"></div></fieldset>
+      <fieldset data-step="2" hidden><legend>What do you want from 2027?</legend><div class="chips" id="pickgoals"></div><input id="owngoal" type="text" maxlength="60" placeholder="Or write your own" aria-label="Your own goal"></fieldset>
+      <fieldset data-step="3" hidden><legend>What will you do every day?</legend><div class="chips" id="pickhabits"></div><input id="ownhabit" type="text" maxlength="40" placeholder="Or write your own" aria-label="Your own habit"></fieldset>
+      <p id="joinError" role="alert"></p>
+      <div class="foot"><button type="submit" class="solid">Next</button><button type="button" id="back" hidden>Back</button></div>
+    </form>
+  </section>
+
+  <section id="view-today" class="view">
+    <section class="w wide" id="hello" hidden></section>
+    <section id="hero" class="w">
+      <p id="day" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29"/><circle class="arc" cx="32" cy="32" r="29" pathLength="100" transform="rotate(-90 32 32)"/></svg><span></span></p>
+      <p id="pc"></p>
+      <p id="date"></p>
+      <p id="beads" aria-hidden="true"></p>
+      <p id="clock"></p>
+      <div class="brief"><h1 id="mine-title"></h1><div id="brief"></div></div>
+      <div id="month"><span id="monthleft"></span><div class="track"><i></i></div></div>
+      <div class="acts" id="move"></div>
+    </section>
+    <section class="w" id="dump"><header><h2>Get it down</h2><small></small></header><form><textarea class="box" rows="3" maxlength="1200" placeholder="Barber Thursday 5pm&#10;Swim every Tue and Fri 6:30am&#10;Order new tyres" aria-label="Write down anything, one thing on each line"></textarea><div><button class="solid">Sort it</button><button type="button" id="mic" aria-label="Say it instead" hidden><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></div><div class="try"></div></form><ol class="rows"></ol></section>
+    <section class="w" id="life"><header><h2>Balance</h2><small></small></header><div></div><p class="small"></p></section>
+    <section class="w" id="top"><header><h2>Three that matter</h2><small></small></header><ol class="rows"></ol></section>
+    <section class="w" id="plan"><header><h2>Today’s run sheet</h2><small></small></header><ol class="rows"></ol><form class="quick"><input type="text" maxlength="120" placeholder="Lunch with Priya 1pm" aria-label="Add to this day"><button>Add</button></form></section>
+    <section class="w stat" id="water"><header><h2>Water</h2></header><div class="figure"><b></b><small></small><span class="dots" aria-hidden="true"></span></div><div class="low"></div></section>
+    <section class="w stat" id="sleep"><header><h2>Sleep</h2></header><div class="figure"><b></b><small></small></div><div class="low"></div></section>
+    <section class="w stat" id="move-w"><header><h2>Move</h2></header><div class="low"><div class="dial"><svg></svg><div class="figure"><b></b><small></small></div></div><div class="rest"></div></div></section>
+    <section class="w" id="train"><header><h2>Training</h2></header><div></div></section>
+    <section class="w" id="habits"><header><h2>Habits</h2><small></small></header><ol class="rows"></ol></section>
+    <section class="w stat" id="reading"><header><h2>Reading</h2></header><div class="figure"><b></b><small></small></div><div class="low"></div></section>
+    <section class="w" id="check"><header><h2>How’s it going?</h2></header><div></div></section>
+    <section class="w" id="since"><header><h2>Days without</h2></header><ol class="rows"></ol><button type="button" class="txt">Add one</button></section>
+    <section class="w" id="money"><header><h2>Money</h2></header><div class="figure"><b></b><small></small></div><div class="pace"><i></i></div><form class="quick"><input type="text" maxlength="60" placeholder="Coffee 6" aria-label="Add something you spent"><button>Add</button></form><ol class="rows"></ol></section>
+    <section class="w" id="aims"><header><h2>Goals</h2></header><div></div></section>
+    <section class="w" id="counts"><header><h2>Counting</h2></header><div></div></section>
+    <section class="w" id="board"><header><h2>What it’s for</h2></header><div></div><input type="file" accept="image/*" multiple hidden></section>
+    <section class="w" id="line"><div><header><h2>One line about today</h2></header><textarea rows="2" maxlength="240" aria-label="One line about today" placeholder="What will you remember?"></textarea></div><ol></ol></section>
+  </section>
+
+  <section id="swap" class="twin"><h2>Your day, before and after</h2><div>
+    <div><h3>Without it</h3><ol><li><time>7am</time>Three apps and a group chat to work out what’s on.</li><li><time>1pm</time>You remember the thing you forgot.</li><li><time>6pm</time>It’s been a rough one, so everything slides.</li><li><time>9pm</time>No idea where the day went.</li></ol></div>
+    <div class="with"><h3>With it</h3><ol><li><time>7am</time>One screen with the three things that matter, what’s booked and what’s due.</li><li><time>1pm</time>Type “Dentist moved to 3, had two waters” and both are sorted.</li><li><time>6pm</time>Tap “Rough day?” and it shrinks to three small things. Your runs hold.</li><li><time>9pm</time>Tick off the last one and see the day fill up.</li></ol></div></div></section>
+
+  <div class="pitch"><h2>Widgets, your way round</h2><p>Put it on your phone and it opens on these. Tap a tile for its next side, or tick things off right there.</p></div>
+  <section id="view-widgets" class="view" hidden>
+    <div class="wide weekhead"><h1>Widgets</h1><div class="acts"><button type="button" id="arrange">Arrange</button></div></div>
+    <div class="wide" id="tilebox"><div id="tiles"></div></div>
+    <div class="wide" id="spare" hidden><h2>Add a widget</h2><div class="chips"></div></div>
+  </section>
+
+  <div class="pitch"><h2>Type it how you’d say it</h2><p>“Barber Thursday 5pm” goes straight into the week. Drag anything to move it.</p></div>
+  <section id="view-week" class="view" hidden>
+    <div class="wide weekhead"><h1 id="weekname"></h1><div class="acts" id="weekmove"></div></div>
+    <div class="w wide slim"><div class="two"><label class="focus">This week’s focus<input id="focus" type="text" maxlength="90" placeholder="One thing"></label>
+      <form class="quick"><label>Add to the week<input type="text" maxlength="120" placeholder="Swim every Friday 6:30am"></label><button>Add</button></form></div><div class="try"></div></div>
+    <div class="w wide"><div id="grid"></div></div>
+    <section class="w wide"><div id="review"><h2>Weekly review</h2><div id="radar"></div><div id="rates"></div><div id="words"></div></div></section>
+  </section>
+
+  <div class="pitch"><h2>Every project, one board</h2><p>Type “Send the deck Friday #Launch” and it’s filed, dated and on your Today screen when it’s due.</p></div>
+  <section id="view-tasks" class="view" hidden>
+    <div class="wide weekhead"><h1 id="tasksname"></h1><div class="acts" id="taskmove"></div></div>
+    <div class="w wide slim"><form class="quick"><input type="text" maxlength="160" placeholder="Send the deck Friday #Launch !" aria-label="Add a task"><button>Add</button></form><div class="try"></div></div>
+    <div class="wide" id="projs"></div>
+    <div class="wide" id="cols"></div>
+  </section>
+
+  <div class="pitch"><h2>Your goals, and why they matter</h2><p>Break each one into steps and tick them off as you go.</p></div>
+  <section id="view-goals" class="view" hidden>
+    <div class="wide" id="word"><input type="text" maxlength="24" placeholder="Your word for 2027" aria-label="Your word for 2027"><input type="text" maxlength="120" placeholder="What it means to you" aria-label="What it means to you"></div>
+    <div class="wide weekhead" style="padding-top:0"><h2>Goals for 2027</h2><div class="acts"><button type="button" id="withai">Plan it with Claude</button><button type="button" id="addgoal" class="solid">Add a goal</button></div></div>
+    <div class="wide" id="goals"></div>
+    <section class="w wide" id="numbers"><header><h2>Counting</h2></header><div></div></section>
+  </section>
+
+  <div class="pitch"><h2>See your whole year</h2><p>Every day you show up fills in another dot. Replay it, and see which days work for you.</p></div>
+  <section id="view-year" class="view" hidden>
+    <div class="wide weekhead"><h1 id="yearname"></h1><div class="acts"><button id="replay" type="button">Replay the year</button><button id="month-pic" type="button">Share this month</button><button id="share" type="button">Save as a picture</button></div></div>
+    <section class="w wide" id="sky"><canvas role="img" aria-label="Your year as a skyline, one tower for each day"></canvas><p class="small"></p></section>
+    <section class="w wide" id="heat"><header><h2>Every day</h2><small></small></header><div role="img"></div></section>
+    <section class="w wide" id="says"><header><h2>What your year says</h2></header><div class="chips"></div><div class="saying"></div></section>
+    <section class="wide" id="tallies"><div></div></section>
+    <section class="w wide" id="firsts"><header><h2>Milestones</h2><small></small></header><ol></ol></section>
+    <section class="w wide" id="letter"><header><h2>A letter to you in December</h2></header><div></div></section>
+  </section>
+
+  <section id="view-notes" class="view" hidden>
+    <div class="wide weekhead"><h1 id="notesname">Notes</h1><div class="acts"><button type="button" id="addnote" class="solid">New note</button></div></div>
+    <div class="wide" id="notes"></div>
+  </section>
+
+  <section id="suits" class="twin"><h2>Is it for you?</h2><div>
+    <div class="with"><h3>Yes, if</h3><ul><li>You start strong in January and lose it by March.</li><li>Your plans live in four apps and a notebook.</li><li>You want to own your plan, not rent it.</li></ul></div>
+    <div><h3>Maybe not, if</h3><ul><li>You need to share a plan with a team.</li><li>You want your phone and laptop to stay in step by themselves. This is a file, so you move it across.</li><li>Your paper diary already works.</li></ul></div></div></section>
+
+  <section id="install">
+    <h2>Set it up your way</h2>
+    <p>Use it as a file, on your phone, or with the AI you already have.</p>
+    <div></div>
+  </section>
+
+  <section id="again">
+    <dl>
+      <div><dt>What does it cost?</dt><dd>Nothing. You get our daily newsletter, and you can unsubscribe at any time.</dd></div>
+      <div><dt>Is it an app?</dt><dd>It can be. Install it from your browser and it opens like one, widgets first. There’s no app store, and you can keep it as a file too.</dd></div>
+      <div><dt>Who sees what I write?</dt><dd>Only you, and your AI if you connect one. We get your name and email for the newsletter, and Cloudflare checks you’re not a bot when you sign up. Your goals, your habits and everything else you add stay on your device.</dd></div>
+      <div><dt>Can it remind me?</dt><dd>Yes. Add your bookings, due dates and a daily check-in to your own calendar, and your phone does the rest. It can show pop-ups too while it’s open.</dd></div>
+      <div><dt>Does it work with my AI?</dt><dd>Yes. Download your dashboard, add our free connector to Claude, and it can plan your year and update your file. ChatGPT and others can write you a plan to paste in.</dd></div>
+      <div><dt>Can it read my Gmail and calendar?</dt><dd>You can bring in a calendar file from Google, Apple or Outlook. For Gmail, Claude reads it for you and adds the to-dos you pick. We never ask for your Google password or see your email.</dd></div>
+    </dl>
+    <button type="button" class="solid">Make mine</button>
+  </section>
+
+  <section id="read"><div class="head"><h2>From Man of Many</h2><a href="https://manofmany.com/">More stories</a></div><ul></ul></section>
+</main>
+
+<footer>
+  <a class="wordmark" href="https://manofmany.com/" aria-label="Man of Many"></a>
+  <p>Saved on this device. We can’t see what you write.</p>
+  <p id="links"><a href="https://manofmany.com/newsletter">Newsletter</a> <a href="https://www.instagram.com/manofmany/">Instagram</a></p>
+</footer>
+
+<div id="toast" role="status"></div>
+<dialog id="settings"><form method="dialog"></form></dialog>
+<dialog id="menu" aria-label="Menu"><div></div></dialog>
+<dialog id="keep" aria-label="Keep your dashboard"><div></div></dialog>
+<dialog id="breathe" aria-label="Take a minute"><div class="mark" aria-hidden="true"><i class="level"></i></div><p aria-live="polite"></p><button type="button" onclick="this.parentElement.close()">Stop</button></dialog>
+<dialog id="focusing" aria-label="Focus"><div class="mark" aria-hidden="true"><i class="level"></i></div><p id="timeleft" role="timer"></p><div class="what"></div><div class="foot"></div></dialog>
+<dialog id="picture" aria-label="Your year so far"><img alt="Your year so far"><p class="small">Share it and tag @manofmany.</p><div class="acts"></div></dialog>
+<script id="mine" type="application/json">null</script>
+<script id="asks" type="application/json">[]</script>
+<script>const DATA=/*DATA*/;const BUILD=/*BUILD*/;</script>
+<script>/*JS*/</script>
+</body>
+</html>

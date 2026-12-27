@@ -49,7 +49,9 @@ svg{display:block}
 #mode::before{content:"";position:absolute;inset:5px 0;border-radius:17px;background:color-mix(in srgb,var(--ink) 13%,transparent);z-index:-2}
 #mode i{position:absolute;left:3px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--ink);z-index:-1;transition:transform .35s var(--out)}#mode[aria-checked=true] i{transform:translateX(calc(100% + 2px))}
 #mode svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s}#mode[aria-checked=false] svg:first-of-type,#mode[aria-checked=true] svg:last-of-type{stroke:var(--ground)}
-#edit{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#more{width:44px;flex:none;display:grid;place-items:center;margin-right:-10px}#more i,#more i::before,#more i::after{display:block;width:24px;height:2px;border-radius:1px;background:var(--ink)}#more i{position:relative}#more i::before,#more i::after{content:"";position:absolute;left:0;top:-7px}#more i::after{top:7px}
+#menu ul{margin:0 0 6px}#menu li+li{border-top:1px solid var(--line)}#menu li button{display:grid;gap:2px;width:100%;min-height:64px;padding:12px 0;align-content:center}#menu b{font-size:18px;font-weight:600}#menu .x{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:700px){#menu{width:380px;margin:64px var(--pad) auto auto;border-radius:24px}}
 #keepit{height:40px;min-height:40px;padding:0 20px}
 .logo,.wordmark{display:block;background:var(--ink);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;flex:none;transition:background-color .6s}
 .logo,.wordmark{--m:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDQiIGhlaWdodD0iNDAiIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCA0MDQgNDAiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIG1lZXQiPjxwYXRoIGZpbGw9IiMwMDAiIGQ9Ik0yNTEuNDc4IDI4LjU1NGgtLjU0N0wyNDAuMDA1LjU3NGgtOS4zMTd2MzkuMTYyaDcuNjYzdi0yMi4zOGguNTQ3bDguNzcxIDIyLjM4aDcuMTE3bDguNzcxLTIyLjM4aC41NDZ2MjIuMzhoNy42NjNWLjU3NGgtOS4zMzJ6TTI5Ni41MTcuNTg5bC0xMi41OTYgMzMuMDA1djYuMTU4aDYuMDI1bDIuNzAxLTguMzkxaDE1LjkxOGwyLjczMiA4LjM5aDYuMDI0di02LjE1N0wzMDQuNzQxLjU5aC04LjIwOW0tMS4wOTMgMjQuMDU2IDQuOTMyLTEzLjk5aC41NDZsNC45MzIgMTMuOTl6bTU4LjcxMiAyLjI1aC0uNTQ3TDMzOC44MjQuNTczaC05LjMwMnYzOS4xNjJoNy42NjNWMTMuNDQ3aC41NDZsMTQuNzgxIDI2LjI5aDkuMzAyVi41NzNoLTcuNjYzbC0uMDMxIDI2LjI5TTIwLjc5IDI4LjUzN2gtLjU0N0w5LjMxNy41NzRIMHYzOS4xNjJoNy42NjN2LTIyLjM4aC41NDdsOC43NyAyMi4zOGg3LjEwMmw4Ljc3MS0yMi4zOGguNTQ3djIyLjM4aDcuNjMzVi41NzRIMzEuNzNsLTEwLjk1NyAyNy45OE02NS44NDQuNTg5IDUzLjI0OSAzMy41OTR2Ni4xNThoNi4wMjRsMi43NDctOC4zOTFoMTUuODcybDIuNzAyIDguMzloNi4wMjR2LTYuMTU3TDc0LjA1My41OXpNNjQuNzUgMjQuNjQ1bDQuOTMyLTEzLjk5aC41NDZsNC45MzIgMTMuOTl6bTU4Ljc0MiAyLjI2NWgtLjU0NkwxMDguMTM2LjU3NGgtOS4zMDJ2MzkuMTYyaDcuNjYzVjEzLjQ0N2guNTQ2bDE0Ljc4MSAyNi4yOWg5LjMwMlYuNTczaC03LjY0OHYyNi4zMk0zOTguNDYxIDBsLTkuNDU0IDE1Ljg5OEwzNzkuNTY5IDBoLTUuNTU0djYuMjM1bDExLjEwNyAxOC43MzZ2MTQuNzY1aDcuNzdWMjQuOTcxTDQwNCA2LjIzNVYwaC01LjU1NE0xNjEuNzc5LjA3OGMtMTEuMDMyIDAtMTguNDUzIDguMDE4LTE4LjQ1MyAxOS45NlMxNTAuNzMyIDQwIDE2MS43NzkgNDBzMTguNDY4LTguMDE5IDE4LjQ2OC0xOS45NjFjMC0xMS45NDMtNy40MzYtMTkuOTYxLTE4LjQ2OC0xOS45NjFtMCAzMi44MzRjLTYuNDQ5IDAtMTAuNDU1LTQuOTMyLTEwLjQ1NS0xMi44ODlTMTU1LjMzIDcuMTUgMTYxLjc3OSA3LjE1czEwLjQ3MSA0LjkzMiAxMC40NzEgMTIuODczLTQuMDIyIDEyLjg4OS0xMC40NzEgMTIuODg5bTMwLjY2OCA3LjA3Mmg4LjEwNFYyNi4zMmwuMzk0LS40MDNoMTQuNTUzdi03LjE2NmgtMTQuNTUzbC0uMzk0LS40MDNWOC4yMDVsLjM5NC0uNDA0aDE3LjU0MlYuNjIxaC0yNi4wNFY0MCIvPjwvc3ZnPgo=");width:150px;height:44px}
@@ -119,7 +121,7 @@ svg{display:block}
 #mine-title{font-size:26px;line-height:1.1;letter-spacing:-.015em;overflow-wrap:anywhere}
 #brief p{line-height:1.35}
 #clock i{font-style:normal;animation:blink 2s steps(1) infinite}@keyframes blink{50%{opacity:.25}}
-.acts{display:flex;flex-wrap:wrap;gap:2px 20px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px}
 .acts button,.acts a,.txt,.head a,.quick>button{font-size:15px;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;display:inline-flex;align-items:center;white-space:nowrap}
 #move{grid-column:1/-1}
 
@@ -357,6 +359,7 @@ dialog h3{font-size:16px;margin:24px 0 8px}
 #settings select option{color:#171717;background:#fff}
 #settings .solid{position:sticky;bottom:0;width:100%;margin-top:22px;text-align:center;box-shadow:0 0 0 10px color-mix(in srgb,var(--ink) 7%,var(--ground)),0 40px 0 10px color-mix(in srgb,var(--ink) 7%,var(--ground))}
 .pair{display:grid;grid-template-columns:1fr 110px;gap:8px;margin-top:8px}
+.acts .solid{text-decoration:none;height:40px;min-height:40px;padding:0 20px}
 #hello .acts{margin-top:8px;align-items:center}#hello .solid,#picture .solid{text-decoration:none}#hello h2{font-size:26px;line-height:32px;letter-spacing:-.015em}
 #letter textarea{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;line-height:1.5}.letter{white-space:pre-wrap;max-width:66ch;font-size:18px;line-height:1.55;margin:8px 0}
 .pair.even{grid-template-columns:1fr 1fr}#keep label{display:grid;gap:4px;font-size:15px;margin-top:8px}#keep label :is(input,select){width:100%;min-height:48px;background:var(--fill);border:0;border-radius:10px;padding:8px 12px;font-size:16px;color:inherit;font-family:inherit}#keep select option{color:#171717;background:#fff}
@@ -420,7 +423,7 @@ dialog h3{font-size:16px;margin:24px 0 8px}
 @keyframes breath{0%,100%{transform:translateY(100%)}40%{transform:translateY(0)}}
 
 /* Landing */
-body:not(.gated) :is(#gate,.pitch,.twin,#again,#install),.gated :is(#tabs,#edit,#minis,#keepit,#read,.acts,#line,#since .txt,.goal .txt,#view-notes){display:none}
+body:not(.gated) :is(#gate,.pitch,.twin,#again,#install),.gated :is(#tabs,#more,#minis,#keepit,#read,.acts,#line,#since .txt,.goal .txt,#view-notes){display:none}
 .gated .bar{position:static}
 #gate{padding:14px var(--pad) 30px;overflow-x:clip}
 #gate h1{font-size:calc(clamp(46px,12.4vw,78px)*var(--head))}
@@ -484,7 +487,7 @@ fieldset .small{margin-top:12px}
   #tabs button{display:flex;align-items:center;gap:8px;width:auto;font-size:15px;min-height:38px;padding:0 15px;border-radius:19px;transition:background-color .3s,color .3s}
   #tabs span{display:none;width:18px;height:18px;background:none!important;color:inherit!important;transform:none!important}#tabs svg{width:18px;height:18px}
   #tabs [aria-current=page]{background:var(--accent);color:var(--on)}
-  .bar{justify-content:space-between}#edit{margin-left:0}
+  .bar{justify-content:space-between}
   #toast{bottom:26px;transform:translate(-50%,90px)}
   footer{padding-bottom:36px}
   .view{grid-auto-flow:dense;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}
@@ -579,8 +582,8 @@ fieldset .small{margin-top:12px}
 .or{display:flex;align-items:center;gap:14px;max-width:440px;margin:12px 0 0;font-size:14px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 [data-type=wide] .dayt h3{font-size:calc(16.5cqh*var(--head))}
 @media(min-width:700px) and (max-width:1339px){#minis{display:none}#tabs button{padding:0 11px}#tabs span{display:none}.bar{gap:12px}}
-@media(min-width:700px) and (max-width:899px){.logo{min-width:0;flex-basis:110px}#tabs button{padding:0 8px;font-size:14px}#edit{font-size:14px}.bar{gap:8px}#keepit{padding:0 14px}}
-@media(max-width:360px){.bar{gap:8px}.logo{min-width:0;flex:0 1 110px}#keepit{padding:0 12px}#edit{font-size:0}#edit::after{content:"Edit";font-size:15px;text-decoration:underline;text-underline-offset:4px}}
+@media(min-width:700px) and (max-width:899px){.logo{min-width:0;flex-basis:110px}#tabs button{padding:0 8px;font-size:14px}.bar{gap:8px}#keepit{padding:0 14px}}
+@media(max-width:360px){.bar{gap:8px}.logo{min-width:0;flex:0 1 110px}#keepit{padding:0 12px}}
 @media(max-width:430px){#tabs{left:10px;right:10px;transform:none;justify-content:space-between;gap:0;padding:8px 6px}#tabs button{width:14.28%;font-size:11.5px}#tabs span{width:42px;height:42px;border-radius:14px}}
 @media(max-width:350px){#tabs button{font-size:11px}#tabs span{width:37px;height:37px;border-radius:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
@@ -678,8 +681,8 @@ fieldset .small{margin-top:12px}
   <nav id="tabs" aria-label="Dashboard"></nav>
   <p id="minis"></p>
   <button id="mode" type="button" role="switch" aria-label="Dark mode" title="Light or dark"><i aria-hidden="true"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.500a4.500 4.500 0 100 9 4.500 4.500 0 000-9M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.500A8 8 0 119.500 4.500a6.500 6.500 0 0010 10"/></svg></button>
-  <button id="edit" type="button">Make it yours</button>
   <button id="keepit" type="button" class="solid">Save</button>
+  <button id="more" type="button" aria-label="Menu" aria-haspopup="dialog" title="Menu"><i aria-hidden="true"></i></button>
 </header>
 
 <main>
@@ -767,7 +770,7 @@ fieldset .small{margin-top:12px}
   <div class="pitch"><h2>Your goals, and why they matter</h2><p>Break each one into steps and tick them off as you go.</p></div>
   <section id="view-goals" class="view" hidden>
     <div class="wide" id="word"><input type="text" maxlength="24" placeholder="Your word for 2027" aria-label="Your word for 2027"><input type="text" maxlength="120" placeholder="What it means to you" aria-label="What it means to you"></div>
-    <div class="wide weekhead" style="padding-top:0"><h2>Goals for 2027</h2><div class="acts"><button type="button" id="withai">Plan it with Claude</button><button type="button" id="addgoal">Add a goal</button></div></div>
+    <div class="wide weekhead" style="padding-top:0"><h2>Goals for 2027</h2><div class="acts"><button type="button" id="withai">Plan it with Claude</button><button type="button" id="addgoal" class="solid">Add a goal</button></div></div>
     <div class="wide" id="goals"></div>
     <section class="w wide" id="numbers"><header><h2>Counting</h2></header><div></div></section>
   </section>
@@ -784,7 +787,7 @@ fieldset .small{margin-top:12px}
   </section>
 
   <section id="view-notes" class="view" hidden>
-    <div class="wide weekhead"><h1 id="notesname">Notes</h1><div class="acts"><button type="button" id="addnote">New note</button></div></div>
+    <div class="wide weekhead"><h1 id="notesname">Notes</h1><div class="acts"><button type="button" id="addnote" class="solid">New note</button></div></div>
     <div class="wide" id="notes"></div>
   </section>
 
@@ -821,6 +824,7 @@ fieldset .small{margin-top:12px}
 
 <div id="toast" role="status"></div>
 <dialog id="settings"><form method="dialog"></form></dialog>
+<dialog id="menu" aria-label="Menu"><div></div></dialog>
 <dialog id="keep" aria-label="Keep your dashboard"><div></div></dialog>
 <dialog id="breathe" aria-label="Take a minute"><div class="mark" aria-hidden="true"><i class="level"></i></div><p aria-live="polite"></p><button type="button" onclick="this.parentElement.close()">Stop</button></dialog>
 <dialog id="focusing" aria-label="Focus"><div class="mark" aria-hidden="true"><i class="level"></i></div><p id="timeleft" role="timer"></p><div class="what"></div><div class="foot"></div></dialog>
@@ -1230,7 +1234,7 @@ function tileSides(id) {
       el("button", {type: "button", className: `did ${on ? "on" : ""}`, "aria-pressed": String(on), "aria-label": `${h.name}, done today`, onclick: () => { on ? delete h.days[key] : h.days[key] = 1; drawTiles.pop = on ? null : id; commit(); if (!on) sparks($(`[data-tile=${id}] .did`), fire() || accent(), 14); }}, on ? SVG("svg", {viewBox: "0 0 24 24", "aria-hidden": "true"}, SVG("path", {d: GLYPH.tick})) : null, on ? "Done" : "Mark done")]; }}];
   }
   if (id === "habits") return [{name: owner(), cls: "grid7", body: () => { const mon = monday(t); return [el("div", {className: "hw"}, el("span"), ...[..."MTWTFSS"].map((c, i) => el("small", {className: i === dow(t) ? "on" : "", textContent: c})), el("span"),
-    ...plan.habits.flatMap(h => { const keys = [0, 1, 2, 3, 4, 5, 6].map(i => iso(shift(mon, i))), of = h.on.reduce((a, b) => a + b, 0); return [el("span", {className: "hn", textContent: h.name}), ...keys.map((k, i) => { const on = !!h.days[k], late = k > key; if (late) return el("i", {className: "later"}); const b = el("button", {type: "button", role: "checkbox", "aria-checked": String(on), "aria-label": `${h.name}, ${WDAYS[i]}`, className: `${on ? "on" : ""} ${k === key ? "now" : ""}`, onclick: () => { on ? delete h.days[k] : h.days[k] = 1; if (!on) sparks(b, fire() || accent()); commit(); focusOn(`[data-tile=habits] [aria-label="${CSS.escape(`${h.name}, ${WDAYS[i]}`)}"]`); }}); return b; }), el("small", {textContent: `${keys.filter(k => h.days[k]).length} of ${of}`})]; })), ...plan.habits.length ? [] : [el("p", {textContent: "Pick a habit or two in Make it yours."})]]; }}];
+    ...plan.habits.flatMap(h => { const keys = [0, 1, 2, 3, 4, 5, 6].map(i => iso(shift(mon, i))), of = h.on.reduce((a, b) => a + b, 0); return [el("span", {className: "hn", textContent: h.name}), ...keys.map((k, i) => { const on = !!h.days[k], late = k > key; if (late) return el("i", {className: "later"}); const b = el("button", {type: "button", role: "checkbox", "aria-checked": String(on), "aria-label": `${h.name}, ${WDAYS[i]}`, className: `${on ? "on" : ""} ${k === key ? "now" : ""}`, onclick: () => { on ? delete h.days[k] : h.days[k] = 1; if (!on) sparks(b, fire() || accent()); commit(); focusOn(`[data-tile=habits] [aria-label="${CSS.escape(`${h.name}, ${WDAYS[i]}`)}"]`); }}); return b; }), el("small", {textContent: `${keys.filter(k => h.days[k]).length} of ${of}`})]; })), ...plan.habits.length ? [] : [el("p", {textContent: "Pick a habit or two in Settings."})]]; }}];
   if (id === "next") {
     const b = blocksOn(t).find(b => !b.all && !b.did[key] && b.start + b.len > m), i = d.top.findIndex(x => x.t && !x.d);
     return [{name: b ? clock(b.start) : "Up next", body: () => [el("b", {className: "n words", textContent: b?.title || "Nothing booked"}), el("p", {textContent: b ? (b.start <= m ? "On now" : `In ${b.start - m < 60 ? `${b.start - m} min` : `${Math.floor((b.start - m) / 60)}h ${(b.start - m) % 60}m`}`) : "The rest of the day is yours."})], plus: b && (() => { b.did[key] = 1; commit(); }), say: b && `Done: ${b.title}`, sign: "tick"},
@@ -1251,7 +1255,7 @@ function tileSides(id) {
   if (id === "year") return [{name: "2027", cls: "yr", body: () => [el("div", {className: "yd", role: "img", "aria-label": `${plural(goodDays(), "good day")} so far`}, ...Array.from({length: 365}, (_, i) => { const k = iso(new Date(YEAR, 0, i + 1)), [a, b] = k <= key ? score(k) : [0, 1], v = a / b; return el("i", v ? {style: `background:${fire() ? blend(v) : `color-mix(in srgb,var(--accent) ${Math.round(v * 100)}%,var(--fill))`}`} : {}); }))]}];
   if (id === "money") { const month = key.slice(0, 7), gone = plan.spends.filter(x => x.date.startsWith(month)).reduce((a, x) => a + x.n, 0); return [figure("money", MONTHS[t.getMonth()], Math.abs(Math.round(plan.budget ? plan.budget - gone : gone)), plan.budget ? gone > plan.budget ? "over" : "left to spend" : "spent", {part: plan.budget ? gone / plan.budget : null, show: dollars})]; }
   if (id === "since") return plan.quits.length ? plan.quits.map((q, i) => figure("since" + i, q.name, Math.max(0, days(dateOf(q.since), t)), "days without")) : [{name: "Days without", body: () => [act("Add one", () => editQuit())]}];
-  if (id === "counts") return plan.numbers.length ? plan.numbers.map((n, i) => figure("count" + i, n.name, n.now, `of ${tidy(n.target)}`, {part: n.now / n.target, show: tidy, plus: () => { n.now += n.step; commit(); }, say: `Add ${tidy(n.step)} to ${n.name}`})) : [{name: "Counting", body: () => [el("p", {textContent: "Add a number in Make it yours."})]}];
+  if (id === "counts") return plan.numbers.length ? plan.numbers.map((n, i) => figure("count" + i, n.name, n.now, `of ${tidy(n.target)}`, {part: n.now / n.target, show: tidy, plus: () => { n.now += n.step; commit(); }, say: `Add ${tidy(n.step)} to ${n.name}`})) : [{name: "Counting", body: () => [el("p", {textContent: "Add a number in Settings."})]}];
   return [{name: "Your word", body: () => [el("b", {className: "n words", textContent: plan.word || "Pick one"}), plan.word ? el("p", {textContent: plan.wordline}) : go2("goals", "On Goals")]}];
 }
 const GLYPH = {tick: "M6 12.5l4 4 8-9", plus: "M12 6v12M6 12h12", back: "M14.500 6l-6 6 6 6", on: "M9.500 6l6 6-6 6", off: "M7 7l10 10M17 7L7 17", size: "M5 10V5h5M19 14v5h-5M5 5l5.500 5.500M19 19l-5.500-5.500"};
@@ -1333,7 +1337,7 @@ function fillTiles(t) {
     return el("button", {type: "button", role: "checkbox", "aria-checked": String(done), "aria-label": `${h.name}. ${plural(n, "day")} in a row`, className: `hf ${done ? "on" : ""} ${was ? "new" : ""}`, style: `--k:${i}`, onclick: () => {
       done ? delete h.days[key] : h.days[key] = 1; fillTiles.last = h.name; commit(); fillTiles.last = null; const b = document.querySelectorAll("[data-tile=fills] .hf")[i]; b?.focus({preventScroll: true});
       if (!done && b) sparks(b, fire() || accent(), on.every(x => x.days[key]) ? 48 : 26); }},
-      el("i", {className: "pour"}), el("span", {textContent: h.name}), roll(el("b", {className: "run", "aria-hidden": "true"}), "tile" + h.name, n), el("small", {}, ...n ? [el("span", {className: "nn", textContent: n + " "}), `${n === 1 ? "day" : "days"} in a row`] : ["Tap when it\u2019s done"]), climb(h, all), el("span", {className: "dash", "aria-hidden": "true"}, ...[6, 5, 4, 3, 2, 1, 0].map(a => el("i", {className: h.days[iso(shift(t, -a))] ? "on" : ""})))); }) : [el("p", {textContent: plan.habits.length ? "A rest day. Nothing due." : "Pick a habit or two in Make it yours."})];
+      el("i", {className: "pour"}), el("span", {textContent: h.name}), roll(el("b", {className: "run", "aria-hidden": "true"}), "tile" + h.name, n), el("small", {}, ...n ? [el("span", {className: "nn", textContent: n + " "}), `${n === 1 ? "day" : "days"} in a row`] : ["Tap when it\u2019s done"]), climb(h, all), el("span", {className: "dash", "aria-hidden": "true"}, ...[6, 5, 4, 3, 2, 1, 0].map(a => el("i", {className: h.days[iso(shift(t, -a))] ? "on" : ""})))); }) : [el("p", {textContent: plan.habits.length ? "A rest day. Nothing due." : "Pick a habit or two in Settings."})];
 }
 // ---- Projects: what needs doing, where it's up to and when it's due ----
 const STAGES = {__proto__: null, todo: "To do", doing: "Doing", done: "Done"}, NONE = "No project", MOST = 400;
@@ -1502,6 +1506,8 @@ function codeBox(text, label) {
   const b = act("Copy", async () => { await copy(text); b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 2500); }, `Copy: ${label}`); return el("div", {className: "code"}, el("pre", {tabIndex: 0, "aria-label": label}, el("code", {textContent: text})), b);
 }
 const ASK = "Look through my Gmail and Google Calendar for the next two weeks. Show me what belongs in my 2027 dashboard, then add what I pick.";
+const REMAKE = "Read AGENTS.md first. This is my 2027 dashboard and I want to change it. Edit the files in code/, run node build.mjs, check it works on a phone and a computer, then tell me what to open. Here\u2019s what I want: ";
+const repoLink = (t, to) => el("a", {className: "txt", href: BUILD.repo + to, target: "_blank", rel: "noopener", textContent: t, onclick: () => logEvent("dashboard_2027_code")});
 const kitLink = (f, t, solid) => BUILD.preview ? el("button", {type: "button", className: solid ? "solid" : "txt", textContent: t, onclick: () => toast("Downloads are off in this preview.")}) : el("a", {className: solid ? "solid" : "txt", href: kitUrl(f), download: f, textContent: t, onclick: () => logEvent("dashboard_2027_kit", {file: f})});
 /** Each way in: what to do, in order, and the exact words to use. */
 function ways() {
@@ -1509,13 +1515,14 @@ function ways() {
   const code = slug ? [way("Claude Code", ["Run these two in a terminal. They add the skill and the connector together."], codeBox(`claude plugin marketplace add ${slug}\nclaude plugin install my-2027@man-of-many`, "Commands for Claude Code")),
     way("Codex", ["This gets the code and gives Codex the skill."], codeBox(`git clone ${BUILD.repo}.git\nmkdir -p ~/.agents/skills\ncp -r ${slug.split("/")[1]}/skills/my-2027 ~/.agents/skills/`, "Commands for Codex"))] : [];
   return {
-    claude: way("Claude on your computer", ["Save your dashboard, and leave the file in Downloads", "Get the connector and open it. Claude asks to install it", "Ask for what you want"], kitLink("my-2027.mcpb", "Get the Claude connector", true), codeBox("Read my 2027 dashboard and plan next week with me.", "Words for Claude")),
+    claude: way("Claude on your computer", [ONLINE ? "Choose Save, then Download my dashboard. Leave the file in Downloads" : "Open the menu, choose Save a copy, and leave the file in Downloads", "Get the connector and open it. Claude asks to install it", "Ask for what you want"], kitLink("my-2027.mcpb", "Get the Claude connector", true), codeBox("Read my 2027 dashboard and plan next week with me.", "Words for Claude")),
     google: way("Gmail and Google Calendar", ["In Claude, open Customize, then Connectors, and connect Gmail and Google Calendar", "Connect your dashboard to Claude, on your computer or in a browser", "Paste this in. Nothing goes in your dashboard until you say so"], codeBox(ASK, "Words for Claude about Gmail and your calendar")),
     browser: way("Claude in a browser", ["Get the skill and leave it zipped", "In Claude, open Customize, then Skills, and upload it", "Attach your dashboard file and ask away"], kitLink("my-2027.zip", "Get the skill")),
-    chat: way("ChatGPT, Gemini and others", ["Copy the prompt and paste it in. It interviews you and writes your plan. Paste that back under Make it yours."], el("button", {type: "button", className: "txt", textContent: "Copy the prompt", onclick: async e => { const b = e.target; await copy(PROMPT() + (gated() ? "" : soFar())); b.textContent = "Copied"; }})),
+    chat: way("ChatGPT, Gemini and others", ["Copy the prompt and paste it in. It interviews you and writes your plan. Then open the menu, choose Settings and paste it in."], el("button", {type: "button", className: "txt", textContent: "Copy the prompt", onclick: async e => { const b = e.target; await copy(PROMPT() + (gated() ? "" : soFar())); b.textContent = "Copied"; }})),
     code, local: way("Any app that runs local connectors", ["Get the skill, unzip it, and point your app at the script inside. It needs Node 18 or later."], codeBox(JSON.stringify({mcpServers: {"my-2027": {command: "node", args: ["/path/to/my-2027/scripts/2027.mjs", "--folder", "/path/to/your/folder"]}}}, null, 2), "Settings for a local connector")),
     open: way("On your computer", ["Answer the questions at the top of this page", "Choose Save, then Download my dashboard", "Open the file in any browser. There\u2019s nothing to install"]),
     phone: way("On your phone", ["Open this page on your phone. If you made yours on a computer, choose Save there, copy your link and send it to yourself", "iPhone: tap Share, then Add to Home Screen. Android: open the menu, then Add to Home screen", "Open it from there, even offline"]),
+    remake: slug && way("Change anything with AI", ["Download the code and unzip it", "Open the folder in an app such as Claude Code, Codex or Cursor", "Paste this in, and finish it with what you want"], codeBox(REMAKE, "Words for your AI about changing the code"), el("div", {className: "acts"}, repoLink("Download the code", "/archive/refs/heads/main.zip"), repoLink("More ways, and how to put it on your own page", "/blob/main/CUSTOMISE.md"))),
     made: way("What it\u2019s built with", ["Plain HTML, CSS and JavaScript in one file. There\u2019s no framework, nothing to build and no server behind it, so you can open the file in a text editor and change whatever you like."], ...slug ? [el("a", {className: "txt", href: BUILD.repo, target: "_blank", rel: "noopener", textContent: "See the code on GitHub", onclick: e => { if (BUILD.preview) { e.preventDefault(); toast("The code isn\u2019t public yet."); } }})] : [])
   };
 }
@@ -1526,7 +1533,13 @@ function openAI() {
     el("button", {type: "button", className: "x", textContent: "Back to my dashboard", onclick: () => box.close()}));
   if (!box.open) box.showModal(); box.scrollTop = 0;
 }
-function drawInstall() { const w = ways(); $("#install>div").replaceChildren(w.open, w.phone, w.claude, w.google, w.browser, w.chat, ...w.code, w.local, w.made); }
+/** Hand the whole thing to their AI and have it redesigned. */
+function openRemake() {
+  const box = $("#keep"); box.firstElementChild.replaceChildren(el("h2", {textContent: "Make it completely yours"}), el("p", {textContent: "You can have all the code. Tell your AI what you want, such as a new card, a new look or another language, and it makes the change. Save a copy first, so you can load your plan into the new version."}), ways().remake,
+    el("button", {type: "button", className: "x", textContent: "Back to my dashboard", onclick: () => box.close()}));
+  if (!box.open) box.showModal(); box.scrollTop = 0;
+}
+function drawInstall() { const w = ways(); $("#install>div").replaceChildren(w.open, w.phone, w.claude, w.google, w.browser, w.chat, ...w.code, w.local, ...w.remake ? [w.remake] : [], w.made); }
 // ---- What brings you back: reminders, repeating tasks, a kind restart, a month to share and a letter to open in December ----
 const AGAIN = {__proto__: null, day: "Every day", week: "Every week", fortnight: "Every two weeks", month: "Every month", year: "Every year"};
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/, minsOf = t => t.slice(0, 2) * 60 + +t.slice(3), two = n => String(n).padStart(2, "0");
@@ -1761,6 +1774,25 @@ function editRace() {
   const r = plan.race, name = el("input", {type: "text", maxLength: 40, value: r.name, placeholder: "Half marathon"}), date = el("input", {type: "date", value: r.date, min: iso(today())});
   sheet("What are you training for?", [["What", name], ["When", date]], () => { if (!str(name.value, 40) || !DAY.test(date.value)) return false; plan.race = {name: str(name.value, 40), date: date.value}; }, r.date && (() => { plan.race = {name: "", date: ""}; }));
 }
+// ---- For your own page or tool ----
+/**
+ * window.my2027, for a page of yours that holds the dashboard in a frame from the same address. Other sites can't reach it.
+ * read() gives the plan without its photos. change(list) takes the changes listed in CUSTOMISE.md, checks each one, and can be undone.
+ */
+window.my2027 = {
+  read() {
+    if (gated()) throw new Error("Set up the dashboard first.");
+    const {board, asked, id, ...rest} = structuredClone(plan); return {today: iso(today()), plan: {...rest, photos: board.length}};
+  },
+  change(list) {
+    if (gated()) throw new Error("Set up the dashboard first.");
+    if (!Array.isArray(list) || !list.length || list.length > 60) throw new Error("Send a list of 1 to 60 changes.");
+    const old = structuredClone(plan), done = [], notDone = []; let next = structuredClone(plan);
+    for (const a of list) { const p = structuredClone(next); try { done.push(applyAsk(p, a)); next = p; } catch (e) { notDone.push(`${a?.do || "change"}: ${e.message}`); } }
+    if (done.length) { plan = clean(next); commit(); toast(`Your AI made ${plural(done.length, "change")}`, () => { plan = old; commit(); }); }
+    return {done, notDone};
+  }
+};
 
 // ---- Drawing ----
 function drawLook() {
@@ -2022,7 +2054,7 @@ function drawHabits() {
     const done = !!h.days[key], n = run(h, d), label = `${h.name}. ${plural(n, "day")} in a row`, t = check(done, label, () => { done ? delete h.days[key] : h.days[key] = 1; check.fresh = done ? null : label; commit(); focusOn(`#habits li:nth-child(${i + 1}) .tick`); }); t.disabled = d > today();
     return el("li", {className: due(h, d) ? "" : "rest"}, t, el("span", {}, el("span", {textContent: h.name}), h.cue ? el("small", {className: "cue", textContent: h.cue}) : null), roll(el("b", {className: "run", title: "Days in a row"}), "run" + h.name, n),
       el("span", {className: "dots", "aria-hidden": "true"}, ...[0, 1, 2, 3, 4, 5, 6].map(k => { const x = shift(mon, k), y = !!h.days[iso(x)]; return el("i", {className: `${y ? "on" : due(h, x) ? "" : "off"} ${y && iso(x) === key && t.classList.contains("new") ? "new" : ""}`}); }), el("small", {style: "margin-left:auto;line-height:1", textContent: n ? `${n === 1 ? "day" : "days"} in a row` : due(h, d) ? "" : "Rest day"})));
-  }), ...plan.habits.length ? [] : [el("li", {className: "quiet", style: "display:block", textContent: "Pick a habit or two in Make it yours."})]);
+  }), ...plan.habits.length ? [] : [el("li", {className: "quiet", style: "display:block", textContent: "Pick a habit or two in Settings."})]);
 }
 const FEEL = {mood: ["Mood", "Rough", "Flat", "Fine", "Good", "Great"], energy: ["Energy", "Empty", "Low", "Steady", "Up", "Full"]};
 function drawCheck() {
@@ -2341,7 +2373,7 @@ function focusOn(sel) { $(sel)?.focus({preventScroll: true}); }
 function draw() { index = null; carry(); drawLook(); drawTabs(); drawHero(); drawTop(); drawLife(); drawPlan(); drawHabits(); drawTrain(); drawWater(); drawSleep(); drawMove(); drawReading(); drawCheck(); drawSince(); drawMoney(); drawNotes(); drawDump(); drawAims(); drawBoard(); drawLine(); drawWeek(); drawTasks(); drawGoals(); drawNumbers(); drawHeat(); drawTallies(); drawSays(); drawTiles(); drawHello(); drawLetter(); $("#month-pic").textContent = `Share ${MONTHS[recapMonth().getMonth()]}`; }
 function commit() { save(); draw(); }
 
-// ---- Make it yours ----
+// ---- Settings ----
 /** Look and colour, used on the way in and in settings. */
 function pickers(pick) {
   const set = (cls, all, key, paint) => el("div", {className: cls, role: "radiogroup", "aria-label": {look: "Look", type: "Lettering", accent: "Colour"}[key]}, ...Object.entries(all).map(([id, v]) => el("button", {type: "button", role: "radio", "aria-checked": String(plan[key] === id), "data-id": id, "aria-label": v[0], textContent: key === "accent" ? "" : v[0], style: paint(v, id), onclick: e => {
@@ -2380,7 +2412,7 @@ function openSettings() {
     } catch { note.textContent = "That isn’t a plan we can read. Paste everything from the first { to the last }."; note.scrollIntoView({block: "center"}); }
   };
   file.onchange = async () => { if (file.files[0]) take(await file.files[0].text(), true); };
-    form.replaceChildren(el("h2", {textContent: "Make it yours"}), el("label", {}, "Name", name), types, looks, accents,
+    form.replaceChildren(el("h2", {textContent: "Settings"}), el("label", {}, "Name", name), types, looks, accents,
     ...[["glass", "Glass", 95, 20, v => 115 - v], ["round", "Corners", 0, 36, v => v]].map(([k, t, , , f]) => { const lo = k === "glass" ? 20 : 0, hi = k === "glass" ? 95 : 36, r = el("input", {type: "range", min: lo, max: hi, value: f(plan[k]), oninput: () => { plan[k] = f(+r.value); save(); drawLook(); }}); return el("label", {}, t, r); }),
     el("div", {className: "chips"}, ...[["Always moving", false], ["Keep it still", true]].map(([t, v]) => el("button", {type: "button", textContent: t, "aria-pressed": String(plan.calm === v), onclick: e => { plan.calm = draft.calm = v; save(); draw(); for (const b of e.currentTarget.parentElement.children) b.setAttribute("aria-pressed", String(b === e.currentTarget)); }}))),
     el("h3", {textContent: "What shows on Today"}), cards,
@@ -2389,7 +2421,7 @@ function openSettings() {
     el("h3", {textContent: "Have an AI interview you"}), el("p", {className: "small", textContent: "Copy the prompt into Claude, ChatGPT, Gemini or any other. Answer its questions, then paste its plan here. It fills in your goals, habits, numbers and normal week."}),
     el("div", {className: "acts"}, act("Copy the prompt", async e => { await copy(PROMPT()); e.target.textContent = "Copied"; }), act("Connect it to your AI", () => { box.close(); openAI(); })), paste,
     el("div", {className: "acts"}, act("Use this plan", () => take(paste.value, false))), note,
-    el("h3", {textContent: "Bring back a saved one"}), el("p", {className: "small", textContent: "Save your dashboard as a file, then load that file here to carry on, on this device or another."}),
+    el("h3", {textContent: "Bring back a saved one"}), el("p", {className: "small", textContent: "Load a copy you saved earlier to carry on from it, on this device or another."}),
     el("div", {className: "acts"}, act("Load a saved dashboard", () => file.click()), BUILD.repo ? el("a", {href: BUILD.repo, target: "_blank", rel: "noopener", textContent: "Get the code"}) : null), file,
     el("button", {className: "solid", textContent: "Save", onclick: () => {
       plan.name = str(name.value, 24);
@@ -2428,9 +2460,21 @@ function fromLink() {
   try { const {id, ...set} = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt()))); return clean(set); } catch { return null; }
 }
 const PHONE = matchMedia("(pointer:coarse) and (max-width:900px)").matches, IOS = /iPhone|iPad/.test(navigator.userAgent);
+const STANDALONE = navigator.standalone || matchMedia("(display-mode:standalone)").matches;
+const ONLINE = !!(BUILD.app || BUILD.preview) && !STANDALONE; // the web page has a Save button, as that's how people get their copy. A copy saves itself, so it only has the menu
+function saveCopy() { const name = `${(plan.name || "my").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "") || "my"}-2027.html`; download(copyOfMine(), name); toast(`Saved as ${name}`); }
+/** Everything that isn't part of the day itself. */
+function openMenu() {
+  const box = $("#menu"), item = (title, words, go) => el("li", {}, el("button", {type: "button", onclick: () => { box.close(); go(); }}, el("b", {textContent: title}), el("span", {className: "small", textContent: words})));
+  box.firstElementChild.replaceChildren(el("ul", {}, item("Settings", "Your name, look, habits and what shows on Today", openSettings), item("Reminders", "Alerts in your own calendar", openNudges),
+    ONLINE ? item("Save or put it on your phone", "Download your copy, or add it to your Home Screen", openKeep) : item("Save a copy", "It saves itself as you go. This downloads a spare, or one to move to another device", saveCopy),
+    item("Connect your AI", "Let it plan your week and update this for you", openAI), ...BUILD.repo ? [item("Change anything with AI", "Get the code, and have your AI redesign it", openRemake)] : []),
+    el("button", {type: "button", className: "x", textContent: "Close", onclick: () => box.close()}));
+  box.showModal();
+}
 function openKeep() {
-  const box = $("#keep"), hosted = location.protocol.startsWith("http"), name = (plan.name || "my").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "") || "my";
-  const file = el("div", {className: "choice"}, el("b", {textContent: "Save it as a file"}), el("p", {textContent: "Everything you\u2019ve added goes with it, and it opens on any computer, even offline." + (hosted ? " Use the file from then on, as this page won\u2019t know about changes you make there." : "")}), el("button", {type: "button", className: "solid", textContent: "Download my dashboard", onclick: () => { download(copyOfMine(), `${name}-2027.html`); toast(`Saved as ${name}-2027.html`); }}));
+  const box = $("#keep"), hosted = location.protocol.startsWith("http");
+  const file = el("div", {className: "choice"}, el("b", {textContent: "Save it as a file"}), el("p", {textContent: "Everything you\u2019ve added goes with it, and it opens on any computer, even offline." + (hosted ? " Use the file from then on, as this page won\u2019t know about changes you make there." : "")}), el("button", {type: "button", className: "solid", textContent: "Download my dashboard", onclick: saveCopy}));
   const steps = IOS ? ["Tap the Share button in Safari", "Tap Add to Home Screen", "Open it from there from now on"] : ["Open your browser\u2019s menu", "Choose Add to Home screen", "Open it from there from now on"];
   const phone = el("div", {className: "choice"}, el("b", {textContent: PHONE ? "Put it on your phone" : installer ? "Install it" : "Put it on your phone"}), installer ? el("button", {type: "button", className: "solid", textContent: "Install the app", onclick: async () => { const p = installer; installer = null; p.prompt(); if ((await p.userChoice).outcome === "accepted") { logEvent("dashboard_2027_install"); box.close(); } }}) : PHONE ? el("ol", {}, ...steps.map(t => el("li", {textContent: t}))) : el("p", {textContent: "Open manofmany.com/2027-dashboard on your phone, or copy your link and send it to yourself. It carries your name, colours, goals and habits."}),
     PHONE || installer ? null : el("button", {type: "button", className: "txt", textContent: "Copy my link", onclick: async e => { await copy(location.origin + location.pathname + setupLink()); e.target.textContent = "Copied"; }}));
@@ -2515,7 +2559,7 @@ function example(set = {}) {
 // ---- Sign-up. Only the hosted page has it. ----
 const IN_APP = /Instagram|FBAN|FBAV|BytedanceWebview|musical_ly/i.test(navigator.userAgent);
 const address = hash => { try { history.replaceState(null, "", location.pathname + location.search + hash); } catch {} };
-const STANDALONE = navigator.standalone || matchMedia("(display-mode:standalone)").matches;
+
 let setup = {name: "", look: "white", accent: "fire", type: "tall", goals: [], habits: []};
 /** From the made-up plan to the real one: your name, colours, goals and habits, and everything else empty. */
 function mine() {
@@ -2631,7 +2675,7 @@ let own = !!MINE; try { own ||= !!localStorage.getItem(KEY); } catch {}
 if (handed && !own) { plan = handed; flag("in", "1"); }
 if (LOOKS[query.get("look")]) plan.look = query.get("look"); if (TYPES[query.get("type")]) plan.type = query.get("type");
 if (VIEWS[query.get("view")]) view = query.get("view"); else if (STANDALONE && PHONE) view = "widgets";
-$("#mode").onclick = () => wash(flip); $("#edit").onclick = openSettings; $("#share").onclick = () => openPicture(); $("#month-pic").onclick = openMonth; $("#replay").onclick = replay; $("#keepit").onclick = openKeep; $("#addgoal").onclick = () => editGoal(); $("#withai").onclick = async () => { await copy(PROMPT() + soFar()); toast("Copied, with your word, ratings and goals. Paste it into Claude or any assistant."); };
+$("#mode").onclick = () => wash(flip); $("#more").onclick = openMenu; $("#keepit").hidden = !ONLINE; $("#share").onclick = () => openPicture(); $("#month-pic").onclick = openMonth; $("#replay").onclick = replay; $("#keepit").onclick = openKeep; $("#addgoal").onclick = () => editGoal(); $("#withai").onclick = async () => { await copy(PROMPT() + soFar()); toast("Copied, with your word, ratings and goals. Paste it into Claude or any assistant."); };
 for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", e => { if (e.target === d) d.close(); });
 for (const f of document.querySelectorAll(".quick")) f.onsubmit = e => { e.preventDefault(); const i = $("input", f); if (f.closest("#money")) { const m = /^(.*?)\s*\$?(\d+(?:\.\d{1,2})?)$/.exec(i.value.trim()); if (!m?.[1]) return toast("Write what it was and how much, such as Coffee 6."); add(`${m[1]} $${m[2]}`); } else if (f.closest("#view-tasks")) addTasks(i.value); else add(i.value); i.value = ""; i.focus(); };
 $("#dump form").onsubmit = e => { e.preventDefault(); const t = $("#dump textarea"); add(t.value); t.value = ""; };
@@ -2644,7 +2688,7 @@ $("#board input").onchange = e => { addPhotos(e.target.files); e.target.value = 
 const carried = location.hash === "#in" || !!handed;
 if (carried) { flag("in", "1"); if (!IN_APP && !STANDALONE) address(""); } // so a link shared from here asks the next person
 if (BUILD.gate && !flag("in") && !carried) gate();
-if (!gated()) { noticeGap(); repeats(); } draw(); arriving = false; enter(); watchClock(); if (!gated()) { latest(); save(); if (news) say(`Your AI made ${plural(news, "change")}. Save your dashboard to keep a copy with ${news === 1 ? "it" : "them"} in.`); }
+if (!gated()) { noticeGap(); repeats(); } draw(); arriving = false; enter(); watchClock(); if (!gated()) { latest(); save(); if (news) say(`Your AI made ${plural(news, "change")}. To keep a copy with ${news === 1 ? "it" : "them"} in, open the menu and choose Save a copy.`); }
 if (!canSave) say("This browser won\u2019t save your dashboard here. Open the page in Safari or Chrome, or save it as a file.");
 else if (IN_APP && !gated()) appNotice();
 setInterval(() => { if (document.hidden || demo) return; if (view === "today") { drawHero(); drawPlan(); } else if (view === "widgets" && !arranging) drawTiles(); }, 3e4);

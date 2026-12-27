@@ -88,7 +88,7 @@ let mine = null;
 function newest(name) {
   const all = [];
   for (const dir of FOLDERS) { let names = []; try { names = fs.readdirSync(dir); } catch { continue; } for (const n of names) if (/2027.*\.html?$/i.test(n)) try { all.push(open(path.join(dir, n))); } catch {} }
-  if (!all.length) throw new Error(`No saved 2027 dashboard in ${FOLDERS.join(", ")}. Open the dashboard, choose Save, then Download my dashboard. If it's kept somewhere else, change the folder in this connector's settings.`);
+  if (!all.length) throw new Error(`No saved 2027 dashboard in ${FOLDERS.join(", ")}. On the web page, choose Save, then Download my dashboard. In a downloaded dashboard, open the menu and choose Save a copy. If it's kept somewhere else, change the folder in this connector's settings.`);
   all.sort((a, b) => savedAt(b) - savedAt(a) || fs.statSync(b.file).mtimeMs - fs.statSync(a.file).mtimeMs);
   if (name !== undefined) { const picked = all.find(d => path.basename(d.file) === name); if (!picked) throw new Error("There's no dashboard with that file name. Leave the file out to see which there are."); mine = idOf(picked); }
   else if (mine === null) {

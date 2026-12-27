@@ -25,13 +25,15 @@ On a phone it works best from the web page, [manofmany.com/2027-dashboard](https
 
 ## Make it yours
 
-Choose **Make it yours** to set your name, colours, habits, water target and numbers.
+Open the menu and choose **Settings** to set your name, colours, habits, water target and numbers.
 
-To change more, edit `index.html`. Colours are at the top of the styles, one line for each look. Add `?date=2027-06-14` to the address to see any day of the year.
+To change anything else, give the code to your AI and tell it what you want. **[CUSTOMISE.md](CUSTOMISE.md)** has the steps and the words to paste, whichever AI you use. It also covers putting the dashboard on your own page, and wrapping your favourite AI around it.
+
+The readable code is in `code/`, and `node build.mjs` turns it back into `index.html`. Add `?date=2027-06-14` to the address to see any day of the year.
 
 ## Use it with your own AI
 
-Your assistant works on your saved file, on your computer. First open the dashboard, choose **Save**, then **Download my dashboard**, and leave the file in Downloads, Documents or on your Desktop. Then ask for things like "Plan my 2027 with me", "Add a swim every Tuesday at 6:30am" or "How did my week go?"
+Your assistant works on your saved file, on your computer. First save a copy: on the web page, choose **Save**, then **Download my dashboard**. If you already have the file, open the menu and choose **Save a copy**. Leave the file in Downloads, Documents or on your Desktop. Then ask for things like "Plan my 2027 with me", "Add a swim every Tuesday at 6:30am" or "How did my week go?"
 
 **Claude Code**, which installs the skill and the connector together:
 
@@ -52,7 +54,7 @@ claude plugin install my-2027@man-of-many
 {"mcpServers": {"my-2027": {"command": "node", "args": ["/path/to/skills/my-2027/scripts/2027.mjs", "--folder", "/path/to/your/folder"]}}}
 ```
 
-**ChatGPT, Gemini and anything else:** choose **Make it yours**, then **Copy the prompt**. It interviews you about your year, and you paste its plan back in.
+**ChatGPT, Gemini and anything else:** open the menu, choose **Settings**, then **Copy the prompt**. It interviews you about your year, and you paste its plan back in.
 
 Changes wait inside the file and are merged in when you open or reload it, so nothing you ticked off since your last save is lost. Save it again afterwards to keep one up-to-date copy.
 
@@ -64,7 +66,7 @@ If there's more than one person's dashboard in the folder, the connector asks wh
 
 ## Your data
 
-Your plan is saved in your browser, on your device. We can't see it, and there is no tracking or cookies in the file. The connector makes no network calls. If you use an AI, what it reads goes to that AI's maker under their terms. Browsers can clear saved data, so use **Save** now and then. It downloads your dashboard as one file with everything in it, and you can load that file back in from **Make it yours**. Photos and stories load from manofmany.com, so offline you get the words without the pictures.
+Your plan is saved in your browser, on your device. We can't see it, and there is no tracking or cookies in the file. The connector makes no network calls. If you use an AI, what it reads goes to that AI's maker under their terms. Browsers can clear saved data, so choose **Save a copy** from the menu now and then. It downloads your dashboard as one file with everything in it, and you can load that file back in from **Settings**. Photos and stories load from manofmany.com, so offline you get the words without the pictures.
 
 ## Licence
 

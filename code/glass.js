@@ -1,0 +1,21 @@
+// ---- The year as a skyline. One tower a day; drag to turn it, tap a tower to open that day. ----
+function skyline() {
+  const c = $("#sky canvas"), tip = $("#sky p"), x = c.getContext("2d"); let turn = -.4, grown = 1, held = null, far = 0, over = null, list = [], hits = [], drift = 0, crest = -9;
+  const paint = () => {
+    const W = c.clientWidth, H = c.clientHeight, k = Math.min(2, devicePixelRatio); if (!W) return; if (c.width !== W * k || c.height !== H * k) { c.width = W * k; c.height = H * k; } x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, W, H);
+    const co = Math.cos(turn + drift), si = Math.sin(turn + drift), s = Math.min(W / (32 * Math.abs(co) + 16 * Math.abs(si) + 1), H / ((32 * Math.abs(si) + 16 * Math.abs(co)) * .42 + 4)), tall = s * 3.1, at = (a, b, z) => [W / 2 + (a * co - b * si) * s, H / 2 + s * 1.5 + (a * si + b * co) * s * .42 - z * tall], ink = LOOKS[plan.look][2], cold = accent(), burning = fire(); hits = [];
+    const faces = [[[0, 0], [1, 0], .62], [[1, 0], [1, 1], .42], [[1, 1], [0, 1], .62], [[0, 1], [0, 0], .42]];
+    for (const d of [...list].sort((p, q) => (p.a * si + p.b * co) - (q.a * si + q.b * co))) {
+      const tone = burning ? blend(d.v) : cold, foot = burning ? burning[0] + "50" : cold + "0A", lift = Math.exp(-(((d.a + d.b * .5 - crest) / 2.4) ** 2)), z = Math.max(.025, (d.v + (d.v ? lift * .16 : 0)) * Math.max(0, Math.min(1, grown * 1.6 - d.i / 600))), g = .78, P = (i, j, h) => at(d.a + i * g, d.b + j * g, h), quad = (pts, fill, al) => { x.globalAlpha = al; x.fillStyle = fill; x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.closePath(); x.fill(); }, on = d.v > 0, hot = d === over || d.now || d.v > 0 && lift > .55;
+      if (on) for (const [[a, b], [e, f], al] of faces) { const nx = b === f ? 0 : a ? 1 : -1, ny = b === f ? (b ? 1 : -1) : 0; if (nx * si + ny * co <= 0) continue; const q = [P(a, b, 0), P(e, f, 0), P(e, f, z), P(a, b, z)]; quad(q, LOOKS[plan.look][1], 1); const g2 = x.createLinearGradient(0, Math.min(q[2][1], q[3][1]), 0, Math.max(q[0][1], q[1][1])); g2.addColorStop(0, tone); if (burning) g2.addColorStop(.5, burning[1]); g2.addColorStop(1, foot); quad(q, g2, al * (hot ? 1.4 : .95)); }
+      const top = [P(0, 0, z), P(1, 0, z), P(1, 1, z), P(0, 1, z)]; if (on) quad(top, LOOKS[plan.look][1], 1); if (d === over || d.now || d.v > .97) { x.shadowColor = tone; x.shadowBlur = (hot ? 34 : 16) * k; } quad(top, on ? tone : ink, on ? (hot ? 1 : .55 + d.v * .4) : d.now ? .6 : d === over ? .4 : .1 + lift * .22); x.shadowBlur = 0; const m = at(d.a + g / 2, d.b + g / 2, z); hits.push([m[0], m[1], d, at(d.a + g / 2, d.b + g / 2, 0)[1]]);
+    } x.globalAlpha = 1;
+  };
+  const find = e => { const r = c.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; let best = null, bd = 16; for (const [a, b, d, base] of hits) { const q = Math.hypot(mx - a, my < b ? b - my : my > base ? my - base : 0); if (q <= bd) { bd = q; best = d; } } return best; };
+  c.onpointerdown = e => { held = e.clientX; far = 0; c.setPointerCapture(e.pointerId); };
+  c.onpointermove = e => { if (held !== null) { far += Math.abs(e.clientX - held); turn += (e.clientX - held) * .006; held = e.clientX; paint(); return; } const d = find(e); if (d !== over) { over = d; tip.textContent = d ? `${longDay(dateOf(d.key))}: ${Math.round(d.v * 100)}% done` : "Drag to turn it. Tap a day to open it."; c.style.cursor = d ? "pointer" : "grab"; paint(); } };
+  c.onpointerup = e => { held = null; if (far < 6) { const d = find(e); if (d) { open = d.now ? null : dateOf(d.key); go("today"); } } }; c.onpointercancel = () => { held = null; }; new ResizeObserver(paint).observe(c);
+  live(c, t => { if (held === null && !over) drift = Math.sin(t * .22) * .09; crest = t % 6 / 4 * 46 - 23; if (grown === 1) paint(); }, 33);
+  tip.textContent = "Drag to turn it. Tap a day to open it.";
+  return {set(days) { list = days; paint(); }, grow() { if (still.matches) return; const t0 = performance.now(), from = turn - .5, end = turn; const step = t => { const k = Math.min(1, Math.max(0, (t - t0) / 1900)); grown = k; if (held === null && !far) turn = from + (end - from) * (1 - (1 - k) ** 3); paint(); if (k < 1) requestAnimationFrame(step); }; far = 0; requestAnimationFrame(step); }};
+}
