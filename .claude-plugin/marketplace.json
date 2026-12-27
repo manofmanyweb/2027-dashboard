@@ -1,0 +1,14 @@
+{
+  "name": "man-of-many",
+  "owner": {
+    "name": "Man of Many"
+  },
+  "description": "Free tools from Man of Many",
+  "plugins": [
+    {
+      "name": "my-2027",
+      "source": "./",
+      "description": "Lets Claude read and update your own 2027 dashboard file, on your computer."
+    }
+  ]
+}
