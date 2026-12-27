@@ -588,10 +588,10 @@ fieldset .small{margin-top:12px}
 
 /* One habit, thirteen weeks */
 .hg.tile{gap:0}
-.hg .hgt{flex:none;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden}.hg .hgt b{color:var(--ink);font-weight:700}.hg .hgt b+b{margin-left:8px}
+.hgt{flex:none;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden}.hgt b{color:var(--ink);font-weight:700}.hgt b+b{margin-left:8px}
 .hg .sq{flex:1;min-height:0;display:grid;grid-template:repeat(7,minmax(0,1fr))/repeat(var(--w),minmax(0,1fr));grid-auto-flow:column;gap:clamp(2px,1.3cqh,5px);margin:7px 0 9px}
-.sq i{border-radius:clamp(2.5px,1.9cqh,7px);background:color-mix(in srgb,var(--ink) 11%,transparent)}.sq .rest{opacity:.55}.sq .later{opacity:.35}.sq .on{background:color-mix(in oklab,var(--c3) calc(var(--k)*75%),var(--c2));opacity:1}.sq .now{box-shadow:0 0 0 1.5px var(--ink)}.sq .pop{animation:sqpop .6s var(--spring)}@keyframes sqpop{from{scale:.2}40%{scale:1.7}}
-.did{position:relative;flex:none;height:max(30px,17cqh);border-radius:99px;display:flex;align-items:center;justify-content:center;gap:5px;font-weight:600;font-size:clamp(14px,8cqh,19px);background:color-mix(in srgb,var(--mark) 26%,transparent);color:var(--ink);transition:transform .25s var(--spring)}.did.on{background:linear-gradient(100deg,var(--c3),var(--c2));color:#14100E}[data-fire][data-look=white] .did.on{color:#fff}html:not([data-fire]) .did.on{background:var(--accent);color:var(--on)}.did:active{transform:scale(.96)}.did::after{content:"";position:absolute;inset:-6px -10px -12px}.did svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hg .sq i{border-radius:clamp(2.5px,1.9cqh,7px);background:color-mix(in srgb,var(--ink) 11%,transparent)}.hg .sq .rest{opacity:.55}.hg .sq .later{opacity:.35}.hg .sq .on{background:color-mix(in oklab,var(--c3) calc(var(--k)*75%),var(--c2));opacity:1}.hg .sq .now{box-shadow:0 0 0 1.5px var(--ink)}.hg .sq .pop{animation:sqpop .6s var(--spring)}@keyframes sqpop{from{scale:.2}40%{scale:1.7}}
+.hg .did{position:relative;flex:none;height:max(30px,17cqh);border-radius:99px;display:flex;align-items:center;justify-content:center;gap:5px;font-weight:600;font-size:clamp(14px,8cqh,19px);background:color-mix(in srgb,var(--mark) 26%,transparent);color:var(--ink);transition:transform .25s var(--spring)}.hg .did.on{background:linear-gradient(100deg,var(--c3),var(--c2));color:#14100E}[data-fire][data-look=white] .hg .did.on{color:#fff}html:not([data-fire]) .hg .did.on{background:var(--accent);color:var(--on)}.hg .did:active{transform:scale(.96)}.hg .did::after{content:"";position:absolute;inset:-6px -10px -12px}.hg .did svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* Habit tiles that fill */
 .hfs{flex:1;min-height:0;margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.hfs.n1,.hfs.n2{grid-template-columns:1fr}.hfs:is(.n3,.n5) .hf:first-child{grid-column:span 2}.tile .hfs,.tile .hfs>*{pointer-events:auto}
@@ -1598,7 +1598,7 @@ async function alertNow(n) {
   const body = n.id === "morning" ? brief(today(), true) : n.id === "evening" ? brief(today()) : n.ring ? `At ${clock(n.at)}` : "", more = {body, tag: n.id, icon: BUILD.app ? "/2027-dashboard/icon-192.png" : undefined};
   toast(n.ring ? `${n.title} at ${clock(n.at)}` : n.title); chime();
   if (!("Notification" in window) || Notification.permission !== "granted") return;
-  try { const s = BUILD.app && await navigator.serviceWorker?.getRegistration("/2027-dashboard"); if (s) return s.showNotification(n.title, more); const x = new Notification(n.title, more); x.onclick = () => { window.focus(); x.close(); }; } catch {}
+  try { const s = BUILD.app && await navigator.serviceWorker?.getRegistration("/2027-dashboard/app"); if (s) return s.showNotification(n.title, more); const x = new Notification(n.title, more); x.onclick = () => { window.focus(); x.close(); }; } catch {}
 }
 let rung = Date.now(); const popping = () => flag("pop") === "1"; // for this browser only, so it isn't part of the plan
 function watchClock() {
@@ -2556,7 +2556,7 @@ function gate() {
     at = n; error.textContent = ""; sets.forEach((f, i) => { f.hidden = i !== n; }); [...$(".steps").children].forEach((x, i) => x.classList.toggle("on", i <= n)); $("#back").hidden = !n;
     button.textContent = n === 3 ? "Open my dashboard" : n ? "Next" : "Start mine"; if (!n && n !== first) $("#name").focus({preventScroll: true});
   };
-  let first = 0;
+  let first = 0, door = "direct"; // "page" when they came through the landing page, so the two can be compared
   $("#name").value = setup.name; $("#name").oninput = e => { setup.name = str(e.target.value, 24); show(); };
   plan = example(setup);
   const [a, b, c] = pickers(k => { Object.assign(setup, k); show(); }); $(".looks", form).replaceWith(a); $(".accents", form).replaceWith(b); $(".types", form).replaceWith(c);
@@ -2603,10 +2603,13 @@ function gate() {
       const proof = await human(), got = await post(BUILD.signup, {email, name: setup.name, interests: ["daily"], source: "dashboard-2027", company_website: trap.value, ...proof && {human: proof}}, () => { error.textContent = "Busy right now. Hold on, we\u2019re trying again."; });
       // Someone who unsubscribed once stays unsubscribed, and still gets the dashboard.
       const state = got.success ? got.state : /unsubscribed/i.test(got.message || "") ? "out" : "";
-      if (state) { flag("who", JSON.stringify({email, state})); logEvent("dashboard_2027_signup", {state}); turn(1); } else { spent(); error.textContent = got.status === 429 ? "Too many tries. Wait a minute, then try again." : "That didn\u2019t go through. Try again."; }
+      if (state) { flag("who", JSON.stringify({email, state})); logEvent("dashboard_2027_signup", {state, door}); turn(1); } else { spent(); error.textContent = got.status === 429 ? "Too many tries. Wait a minute, then try again." : "That didn\u2019t go through. Try again."; }
     } catch { spent(); error.textContent = "No connection. Try again."; }
     button.disabled = false;
   };
+  // From the landing page, where the name and email were already typed and agreed to: carry straight on.
+  let begin = null; try { begin = JSON.parse(sessionStorage.getItem("mom-2027-start")); sessionStorage.removeItem("mom-2027-start"); } catch {}
+  if (begin && BUILD.app) { setup.name = inName.value = str(begin.name, 24); inMail.value = str(begin.email, 120); show(); if (setup.name && inMail.value) { door = "page"; turn(0); join(); } }
   form.onsubmit = e => {
     e.preventDefault(); if (button.disabled) return; error.textContent = "";
     if (!at) return join(); if (at === 2) takeGoal(); if (at === 3) takeHabit(); if (at < 3) return turn(at + 1);
@@ -2621,7 +2624,7 @@ let installer = null; addEventListener("beforeinstallprompt", e => { e.preventDe
 if (BUILD.app) {
   // On an iPhone the Home Screen copy keeps the address it was saved from, and your set-up with it. A manifest could replace that address.
   if (!IOS) document.head.append(el("link", {rel: "manifest", href: "/2027-dashboard/app.webmanifest"}));
-  navigator.serviceWorker?.register("/2027-sw.js", {scope: "/2027-dashboard"}).catch(() => {});
+  navigator.serviceWorker?.register("/2027-sw.js", {scope: "/2027-dashboard/app"}).catch(() => {});
 }
 plan = load();
 let own = !!MINE; try { own ||= !!localStorage.getItem(KEY); } catch {}
