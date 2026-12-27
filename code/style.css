@@ -679,3 +679,6 @@ fieldset .small{margin-top:12px}
 .pics [aria-checked=true]{outline:2.5px solid var(--ink);outline-offset:2px}
 /* On a phone the sign-up buttons run the full width, words in the middle */
 @media(max-width:699px){#gate .foot{flex-wrap:wrap;justify-content:center;gap:6px 20px}#gate .foot .solid,.pitch .solid,#again .solid{width:100%;text-align:center;height:54px;border-radius:27px;font-size:17px}#gate fieldset,#gate .steps,#google,.or{max-width:none}}
+/* Tablets and small laptops: the plus buttons stay inside their cards */
+@media(min-width:700px) and (max-width:999px){.view>.stat:is(#water,#sleep,#move-w,#reading){grid-column:span 6}}
+@media(min-width:1100px) and (max-width:1299px){#water .low{flex-wrap:wrap}}
