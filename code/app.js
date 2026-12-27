@@ -35,6 +35,16 @@ const GOALS = {
   "Learn a language": ["Choose the course", "Learn 100 words", "Hold a five-minute chat", "Watch a film in it"],
   "See more of my people": ["Write the list", "Book one dinner a month", "Plan a weekend away"],
 };
+/** Pictures for goals, kept inside the file: grey, 16 to 9, and coloured by the theme. */
+const GOALPICS = /*PICS*/{}/**/, PIC_NAMES = {__proto__: null, run: "Runner", strong: "Barbell", swim: "Swimmer", money: "Savings", build: "Sketch", read: "Books", talk: "Caf\u00e9", people: "Friends", trip: "Plane wing", home: "Home", food: "Kitchen", road: "Open road"};
+const HINTS = [["money", /\$|\b(sav(e|ing)|debt|deposit|invest|budget|money|mortgage|pay off|earn)/i], ["read", /\b(read|novels?|library)\b|\d+ books|write a book/i], ["swim", /\b(swim|surf|sail|dive|diving|ocean|triathlon)/i], ["run", /\b(run|running|marathon|jog|parkrun|half)\b|\d ?km?\b/i], ["strong", /\b(strong|strength|gym|lift|muscle|weights?|fit|fitness|train|bench|pull-?ups?)\b/i], ["talk", /\b(language|italian|spanish|french|japanese|german|mandarin|korean|speak|fluent)\b/i], ["trip", /\b(trip|travel|holiday|fly|flights?|japan|italy|europe|abroad|overseas|weeks? in|visit)\b/i], ["people", /\b(people|friends?|family|mum|dad|parents?|kids?|partner|wedding|date|call)\b/i], ["home", /\b(home|house|apartment|renovat\w*|garden|kitchen reno|move out|declutter|room)\b/i], ["food", /\b(cook\w*|eat|eating|food|meals?|diet|protein|sugar|drink\w*|alcohol)\b/i], ["build", /\b(project|launch|business|start|build|job|promotion|career|app|website|side|make|write|studio)\b/i]];
+const OWN_PIC = /^data:image\/(webp|jpeg|png);base64,[\w+/=]+$/;
+const picOf = g => g.pic === "none" ? "" : OWN_PIC.test(g.pic) ? g.pic : GOALPICS[g.pic] || GOALPICS[HINTS.find(([, re]) => re.test(g.name))?.[0] || "road"] || "";
+/** A picture in the theme's colours. How far along the goal is decides how much of it has colour. */
+function picture(src, part, key) {
+  const img = () => el("img", {src, alt: "", draggable: false}), to = Math.round(part * 100);
+  return el("div", {className: `pic${to > 0 && to < 100 ? " part" : ""}`, "aria-hidden": "true"}, img(), glide(el("span", {}, img()), key, to, v => ({clipPath: `inset(0 ${100 - v}% 0 0)`})), glide(el("i"), key + "i", to, v => ({left: `${v}%`})));
+}
 const HABITS = ["Walk outside", "Read before bed", "No screens after 9:30", "Lift weights", "Stretch", "Meditate", "Cook dinner", "Call someone", "No spending", "In bed by 10:30"];
 const query = new URLSearchParams(location.search);
 
@@ -80,7 +90,7 @@ function clean(p) {
     return {title: str(b.title, 60), date: b.date, start, len: Math.max(30, Math.min(LAST - start, Math.round(num(b.len, 60) / 30) * 30)), weekly: b.weekly === true, all: b.all === true, did: Object.fromEntries(Object.keys(b.did || {}).filter(k => DAY.test(k)).slice(-400).map(k => [k, 1]))};
   });
   const tasks = list(p.tasks).filter(t => t && str(t.t, 90)).slice(0, MOST).map(t => ({t: str(t.t, 90), project: str(t.project, 30), at: STAGES[t.at] ? t.at : "todo", hi: t.hi === true, by: DAY.test(t.by) ? t.by : "", on: DAY.test(t.on) ? t.on : "", note: typeof t.note === "string" ? t.note.slice(0, 400) : "", again: AGAIN[t.again] ? t.again : "", was: str(t.was, 24), day: Math.min(31, Math.round(num(t.day, 0)))}));
-  const goals = list(p.goals).filter(g => g && str(g.name, 60)).slice(0, 12).map(g => ({name: str(g.name, 60), why: str(g.why, 120), by: Math.min(11, Math.round(num(g.by, 11))),
+  const goals = list(p.goals).filter(g => g && str(g.name, 60)).slice(0, 12).map(g => ({name: str(g.name, 60), why: str(g.why, 120), by: Math.min(11, Math.round(num(g.by, 11))), ...(g.pic === "none" || typeof g.pic === "string" && Object.hasOwn(PIC_NAMES, g.pic) || OWN_PIC.test(g.pic) && g.pic.length < 3e5) && {pic: g.pic},
     steps: list(g.steps).map(s => typeof s === "string" ? {t: s} : s).filter(s => s && str(s.t, 90)).slice(0, 12).map(task)}));
   const reviews = keyed(p.reviews, v => ({rates: AREAS.map((_, i) => Math.min(10, Math.round(num(list(v.rates)[list(v.rates).length === 6 ? [2, 9, 0, 1, 3, 9, 4, 5][i] : i], 0)))), focus: str(v.focus, 90), well: str(v.well, 400), change: str(v.change, 400)}));
   const between = (v, d, a, b) => Math.max(a, Math.min(b, Math.round(num(v, d)))), long = (v, n) => typeof v === "string" ? v.slice(0, n) : "";
@@ -152,7 +162,7 @@ function toast(text, undo) {
 /*GLASS*/
 // ---- Drawing ----
 function drawLook() {
-  const root = document.documentElement, c = accent(); root.dataset.look = plan.look; root.dataset.type = plan.type; root.toggleAttribute("data-fire", !!fire()); (fire() || []).forEach((h, i) => root.style.setProperty(`--c${i + 1}`, h)); if (!fire()) for (const i of [1, 2, 3]) root.style.removeProperty(`--c${i}`); relay(); sky2(); root.style.setProperty("--accent", c); [...meshOf(), ...meshOf(true)].forEach((h, i) => root.style.setProperty(`--m${i + 1}`, h)); root.style.setProperty("--on", plan.accent === "ink" ? LOOKS[plan.look][1] : onto(c));
+  const root = document.documentElement, c = accent(); root.dataset.look = plan.look; root.dataset.type = plan.type; root.toggleAttribute("data-fire", !!fire()); (fire() || []).forEach((h, i) => root.style.setProperty(`--c${i + 1}`, h)); if (!fire()) for (const i of [1, 2, 3]) root.style.removeProperty(`--c${i}`); relay(); sky2(); root.style.setProperty("--accent", c); [...meshOf(), ...meshOf(true)].forEach((h, i) => root.style.setProperty(`--m${i + 1}`, h)); const f = fire(); root.style.setProperty("--pl", plan.accent === "ink" ? "#F1F1F1" : f ? FIRE.dark[2] : `color-mix(in oklab, ${c} 62%, #fff)`); root.style.setProperty("--ps", plan.accent === "ink" ? "#161616" : f ? "#5A0E04" : `color-mix(in oklab, ${c} 38%, #06080c)`); root.style.setProperty("--pm", plan.accent === "ink" ? "#8a8a8a" : f ? "#FF4A12" : c); root.style.setProperty("--on", plan.accent === "ink" ? LOOKS[plan.look][1] : onto(c));
   $("#mode").setAttribute("aria-checked", String(plan.look !== "white"));
   for (const b of document.querySelectorAll(".looks button")) b.setAttribute("aria-checked", String(b.dataset.id === plan.look));
   $("meta[name=theme-color]").content = LOOKS[plan.look][1]; root.classList.toggle("calm", !!plan.calm); if (plan.calm) $(".comet")?.remove(); wake(); root.style.setProperty("--g", plan.glass + "%"); root.style.setProperty("--round", plan.round + "px");
@@ -492,6 +502,11 @@ function drawBoard() {
     const d = $("#keep"); d.firstElementChild.replaceChildren(el("img", {src, alt: "", className: "big"}), el("div", {className: "acts", style: "margin-top:12px"}, act("Take it down", () => { plan.board.splice(i, 1); commit(); d.close(); }), act("Close", () => d.close()))); d.showModal();
   }}, el("img", {src, alt: ""}))), ...pics.length < 6 ? [el("button", {type: "button", className: "shot", textContent: pics.length ? "Add" : "Add photos", onclick: () => $("#board input").click()})] : [], ...pics.length ? [] : [el("p", {className: "quiet", style: "grid-column:span 2;align-self:center", textContent: "The place, the people, the thing you\u2019re saving for."})]);
 }
+/** A photo cut to w by h, keeping a little more of the top, where faces are. */
+async function shrink(f, w, h) {
+  const im = await createImageBitmap(f), k = Math.max(w / im.width, h / im.height), c = el("canvas", {width: w, height: h}); c.getContext("2d").drawImage(im, (w - im.width * k) / 2, (h - im.height * k) * .4, im.width * k, im.height * k);
+  const src = c.toDataURL("image/webp", .72); return src.startsWith("data:image/webp") ? src : c.toDataURL("image/jpeg", .72);
+}
 async function addPhotos(files) {
   for (const f of [...files].slice(0, 6 - plan.board.length)) {
     try {
@@ -520,7 +535,7 @@ function nextStep(g) {
 }
 function drawAims() {
   const some = plan.goals.map((g, i) => [g, i]).filter(([g]) => part(g) < 1).sort((a, b) => a[0].by - b[0].by).slice(0, 4);
-  $("#aims>div").replaceChildren(...some.map(([g, n]) => el("button", {type: "button", className: "aim", onclick: () => go("goals")}, el("span", {}, el("span", {textContent: g.name}), el("small", {textContent: MONTHS[g.by].slice(0, 3)})), g.why ? el("small", {className: "why", textContent: g.why}) : null, el("small", {className: "why", textContent: nextStep(g)}), track(part(g), "aim" + n))),
+  $("#aims>div").replaceChildren(...some.map(([g, n]) => el("button", {type: "button", className: "aim", onclick: () => go("goals")}, picOf(g) ? picture(picOf(g), part(g), "aimpic" + n) : null, el("span", {}, el("span", {textContent: g.name}), el("small", {textContent: MONTHS[g.by].slice(0, 3)})), g.why ? el("small", {className: "why", textContent: g.why}) : null, el("small", {className: "why", textContent: nextStep(g)}), track(part(g), "aim" + n))),
     ...some.length ? [] : [el("p", {className: "quiet", textContent: plan.goals.length ? "Every goal is done. Set another?" : "What do you want done by December?"}), el("button", {type: "button", className: "txt", textContent: "Add a goal", onclick: () => editGoal()})]);
 }
 
@@ -629,7 +644,7 @@ function drawLife() {
 }
 function sheet(title, fields, onSave, onDelete, more = []) {
   const box = $("#settings");
-  box.firstElementChild.replaceChildren(el("h2", {textContent: title}), ...fields.map(([name, f]) => el("label", {}, name, f)),
+  box.firstElementChild.replaceChildren(el("h2", {textContent: title}), ...fields.map(([name, f]) => el(f.tagName === "DIV" ? "div" : "label", {...f.tagName === "DIV" && {className: "field"}}, name, f)),
     ...onDelete ? [el("div", {className: "acts", style: "margin-top:12px"}, act("Delete", () => { onDelete(); commit(); box.close(); }), ...more)] : [],
     el("button", {className: "solid", textContent: "Save", onclick: e => { if (onSave() === false) { e.preventDefault(); fields[0][1].focus(); } else commit(); }}));
   box.showModal(); box.scrollTop = 0; fields[0][1].focus();
@@ -650,17 +665,28 @@ function editBlock(b, date, start = 540) {
 // ---- Goals ----
 function drawGoals() {
   for (const [sel, k] of [["#word input", "word"], ["#word input+input", "wordline"]]) { const f = $(sel); if (document.activeElement !== f) f.value = plan[k]; f.oninput = () => { plan[k] = str(f.value, f.maxLength); save(); }; }
-  $("#goals").replaceChildren(...plan.goals.map((g, n) => el("section", {className: "goal w"},
+  $("#goals").replaceChildren(...plan.goals.map((g, n) => el("section", {className: "goal w"}, ...picOf(g) ? [picture(picOf(g), part(g), "pic" + n)] : [],
     el("div", {className: "split"}, el("div", {}, el("h2", {textContent: g.name}), el("p", {className: "small", textContent: `By the end of ${MONTHS[g.by]}`}), ...g.why ? [el("p", {className: "why", textContent: `\u201c${g.why}\u201d`})] : []), ring(part(g), `${Math.round(part(g) * 100)}% done`, "goal" + n)),
     ...g.steps.map((s, i) => el("div", {className: "row"}, check(s.d, `Done: ${s.t}`, () => { s.d = !s.d; commit(); if (s.d && part(g) === 1) setTimeout(() => { const r = $(`#goals .goal:nth-child(${n + 1}) .split svg`); if (r) sparks(r, fire() || accent(), 24); }, 380); focusOn(`#goals .goal:nth-child(${n + 1}) .row:nth-of-type(${i + 2}) .tick`); }), el("span", {textContent: s.t, className: s.d ? "done" : ""}))),
     el("button", {type: "button", className: "txt", textContent: "Change", "aria-label": `Change ${g.name}`, onclick: () => editGoal(g)}))),
     ...plan.goals.length ? [] : [el("p", {className: "quiet", textContent: "Pick one thing you want done by December, then break it into steps small enough to start this week."})]);
 }
+/** The built-in pictures, one of your own, or none. An empty value follows the goal's name. */
+function pickPic(value, named) {
+  const box = el("div", {className: "pics", role: "radiogroup", "aria-label": "Picture"}), file = el("input", {type: "file", accept: "image/*", hidden: true}); box.value = value; let own = OWN_PIC.test(value) ? value : "";
+  const mark = () => { const on = picOf({name: named(), pic: box.value}); for (const b of box.querySelectorAll("button[data-src]")) b.setAttribute("aria-checked", String(b.dataset.src === on)); };
+  const one = (src, label, v) => { const b = el("button", {type: "button", role: "radio", "aria-label": label, onclick: () => { box.value = v; mark(); }}, src ? el("span", {}, el("img", {src, alt: ""})) : "None"); b.dataset.src = src; return b; };
+  const fill = () => { box.replaceChildren(...own ? [one(own, "Your photo", own)] : [], el("button", {type: "button", textContent: own ? "Change" : "Your photo", onclick: () => file.click()}), ...Object.entries(PIC_NAMES).filter(([k]) => GOALPICS[k]).map(([k, n]) => one(GOALPICS[k], n, k)), one("", "No picture", "none"), file); mark(); };
+  file.onchange = async () => { const f = file.files[0]; file.value = ""; if (!f) return; try { own = box.value = await shrink(f, 720, 405); fill(); } catch { toast("That photo couldn\u2019t be opened."); } };
+  box.guess = mark; fill(); return box;
+}
 function editGoal(g) {
-  const name = el("input", {type: "text", maxLength: 60, value: g?.name || "", placeholder: "Run a half marathon"}), why = el("input", {type: "text", maxLength: 120, value: g?.why || "", placeholder: "To prove I can"}), by = pick(MONTHS.map((m, i) => [i, m]), g?.by ?? 11), steps = el("textarea", {rows: 6, value: g ? g.steps.map(s => s.t).join("\n") : "", placeholder: "One step on each line"});
-  sheet(g ? "Change this goal" : "Add a goal", [["Goal", name], ["Why", why], ["Done by", by], ["Steps", steps]], () => {
+  const name = el("input", {type: "text", maxLength: 60, value: g?.name || "", placeholder: "Run a half marathon"}), why = el("input", {type: "text", maxLength: 120, value: g?.why || "", placeholder: "To prove I can"}), by = pick(MONTHS.map((m, i) => [i, m]), g?.by ?? 11), steps = el("textarea", {rows: 6, value: g ? g.steps.map(s => s.t).join("\n") : "", placeholder: "One step on each line"}), pics = pickPic(g?.pic || "", () => name.value);
+  name.addEventListener("input", () => pics.guess());
+  sheet(g ? "Change this goal" : "Add a goal", [["Goal", name], ["Why", why], ["Done by", by], ["Steps", steps], ["Picture", pics]], () => {
     if (!str(name.value, 60)) return false;
     const next = {name: str(name.value, 60), why: str(why.value, 120), by: +by.value, steps: steps.value.split("\n").map(t => str(t, 90)).filter(Boolean).slice(0, 12).map(t => ({t, d: !!g?.steps.find(s => s.t === t)?.d}))};
+    if (pics.value) next.pic = pics.value; else if (g) delete g.pic;
     g ? Object.assign(g, next) : plan.goals.push(next);
   }, g && (() => { plan.goals.splice(plan.goals.indexOf(g), 1); }));
 }

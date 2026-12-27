@@ -17,7 +17,7 @@ Download `index.html` and open it in any browser. There is nothing to install an
 - **Week:** a timetable from 6am to 10pm. Type "Gym every Monday 6:30am" or drag a block to move it. Then a review that rates six parts of your life.
 - **Tasks:** a board with To do, Doing and Done. Type "Send the deck Friday #Launch !" and it's filed in a project, dated and marked high priority. Drag cards, or see everything by date. What's due shows on Today and in your week.
 - **Calendar:** bring in a file from Google, Apple or Outlook, or send your week the other way.
-- **Goals:** write down why it matters, break it into steps and watch its ring fill. Count up to four numbers for the year.
+- **Goals:** write down why it matters, break it into steps and watch its ring fill. Each goal gets a picture in your theme's colours, or your own photo, and it colours in as you finish steps. Count up to four numbers for the year.
 - **Year:** every day shaded by how much you got done, with totals and best runs for each habit and your average sleep. Save it as a picture for a Story.
 - **Three kinds of lettering, four looks and any colour:** wide, tall or dots, on white, navy, black or smoke, with one tap between light and dark. Charts can burn like fire or match your colour.
 

@@ -24,6 +24,7 @@ This is one person's dashboard for 2027: plain HTML, CSS and JavaScript, no fram
 | `code/talk.js`, `code/says.js`, `code/train.js` | Typing it how you'd say it, what the year says, training |
 | `code/asks.js` | Every change an AI can make to a plan, and the checks on each |
 | `code/bridge.js` | `window.my2027`, for a page that holds the dashboard in a frame |
+| `code/assets/goals` | The built-in goal pictures, as grey 16 to 9 WebP files. Their names are listed in `PIC_NAMES` in `app.js` |
 | `code/settings.json` | The starting photos and stories |
 | `code/assets/` | Fonts and logos |
 

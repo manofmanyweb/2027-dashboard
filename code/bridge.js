@@ -6,7 +6,7 @@
 window.my2027 = {
   read() {
     if (gated()) throw new Error("Set up the dashboard first.");
-    const {board, asked, id, ...rest} = structuredClone(plan); return {today: iso(today()), plan: {...rest, photos: board.length}};
+    const {board, asked, id, ...rest} = structuredClone(plan); return {today: iso(today()), plan: {...rest, goals: rest.goals.map(({pic, ...g}) => g), photos: board.length}};
   },
   change(list) {
     if (gated()) throw new Error("Set up the dashboard first.");
