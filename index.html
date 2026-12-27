@@ -689,6 +689,8 @@ fieldset .small{margin-top:12px}
 .pics button{position:relative;aspect-ratio:16/10;min-height:0;padding:0;border-radius:8px;overflow:hidden;font-size:13px;line-height:1.15;text-align:center;background:var(--fill)}
 .pics button>span{position:absolute;inset:0;isolation:isolate}.pics button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pics [aria-checked=true]{outline:2.5px solid var(--ink);outline-offset:2px}
+/* On a phone the sign-up buttons run the full width, words in the middle */
+@media(max-width:699px){#gate .foot{flex-wrap:wrap;justify-content:center;gap:6px 20px}#gate .foot .solid,.pitch .solid,#again .solid{width:100%;text-align:center;height:54px;border-radius:27px;font-size:17px}#gate fieldset,#gate .steps,#google,.or{max-width:none}}
 </style>
 </head>
 <body>
