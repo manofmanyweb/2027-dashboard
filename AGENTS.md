@@ -9,6 +9,14 @@ This is one person's dashboard for 2027: plain HTML, CSS and JavaScript, no fram
 3. Open `index.html` in a browser and check your change in light and dark, and at phone width. Add `?date=2027-06-14` to the address to see another day, and `&view=week` to open a screen.
 4. Check the browser console has no errors.
 
+## If they ask to be interviewed first
+
+Ask one question at a time, and wait for each answer: what they want finished by December, what they keep putting off, what a normal week looks like, what they want to see first each morning, which screens they'd never use, what they already track and where, and how it should look. Push back if they pick too much. Then show a short plan of what you'd add, change and take out. Build nothing until they say yes.
+
+## If they want their health data in it
+
+Garmin, Strava, Apple Health, Google Health and Fitbit all have their own exports. Sleep, workout minutes and distance already have a place: each day in the plan has `sleep` in hours, `move` in minutes and `km`. `skills/my-2027/SKILL.md` says how to add them up. For anything else, such as heart rate, add the field to `clean()` and build a card for it. Read the file in the browser and keep only the daily figures. Never upload it, and never ask for or store a login or an API key.
+
 ## Where things are
 
 | File | What it does |

@@ -22,12 +22,19 @@ This is the best way for big changes. It works with Claude Code, Codex, Cursor a
 Read AGENTS.md first. This is my 2027 dashboard and I want to change it. Edit the files in code/, run node build.mjs, check it works on a phone and a computer, then tell me what to open. Ask me first if anything is unclear. Here's what I want:
 ```
 
-Ideas to finish that with:
+Not sure what you want? Have it interview you before it builds anything:
+
+```
+Read AGENTS.md first. Interview me one question at a time about my 2027 and what I want to see every day. Show me a short plan of what you'd add, change and take out, and wait for my yes. Then build it, check it works on a phone and a computer, and tell me what to open.
+```
+
+Ideas to finish the first one with:
 
 - "Swap the Reading card for one that tracks guitar practice, with a streak."
 - "Make it look like a 1970s racing poster, in cream, red and navy."
 - "Add a card for my marathon plan with this week's runs and my pace."
 - "Add a Family screen with everyone's birthdays, school dates and dinners."
+- "Add a Recovery card with my resting heart rate and HRV, filled from my Garmin or Apple Health export on my own device."
 - "Take out Money and Sleep, and make the goals twice as big."
 - "Translate the whole thing into Spanish, and start the week on Sunday."
 

@@ -64,6 +64,21 @@ Your saved dashboard has no Google sign-in. If your assistant can already read y
 
 If there's more than one person's dashboard in the folder, the connector asks which is yours.
 
+### Have it interview you first
+
+Ask: "Interview me about my 2027, one question at a time, then fill in my dashboard." It asks what you want finished by December, what you keep putting off and what a normal week looks like. It pushes back if you pick too much, and adds nothing until you say yes.
+
+### Garmin, Strava, Apple Health and Google Health
+
+With the skill in Claude or Codex, your assistant can fill in your sleep, workout minutes and distance from your own export. Get the file, then ask: "Bring my sleep and training into my 2027 dashboard from this file. Show me a summary first."
+
+- **Apple Health:** in the Health app, tap your picture, then **Export All Health Data**.
+- **Strava:** on the website, **Settings**, **My Account**, **Download your account**, then **Request download**. If you pay for Strava, you can use [its own Claude connector](https://support.strava.com/en-us/articles/15401531-strava-mcp-connector) instead.
+- **Garmin:** ask for a copy of your data from your Garmin account page, which can take a while, or export your activity list as a CSV from the Garmin Connect website.
+- **Google Health and Fitbit:** look for it in [Google Takeout](https://takeout.google.com).
+
+These are your files, read by your AI. Nothing comes to us, and we never ask for a login. Exports can hold far more than sleep and training, so only share one with an AI you're happy to give it to. The dashboard has no place for heart rate or recovery scores yet, but [you can ask for one](CUSTOMISE.md).
+
 ## Your data
 
 Your plan is saved in your browser, on your device. We can't see it, and there is no tracking or cookies in the file. The connector makes no network calls. If you use an AI, what it reads goes to that AI's maker under their terms. Browsers can clear saved data, so choose **Save a copy** from the menu now and then. It downloads your dashboard as one file with everything in it, and you can load that file back in from **Settings**. Photos and stories load from manofmany.com, so offline you get the words without the pictures.
