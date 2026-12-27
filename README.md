@@ -13,7 +13,7 @@ Download `index.html` and open it in any browser. There is nothing to install an
 - **Rough day?** One tap shrinks today to three small things and keeps your runs.
 - **Training:** count down to a race and see eight weeks of distance or time.
 - **Reminders:** put your bookings, due dates and a daily check-in in your own calendar.
-- **Widgets:** small tiles you can tap, resize and rearrange, made for a phone.
+- **Widgets:** small tiles you can tap, resize and rearrange, made for a phone. Each habit gets its own, with the last 13 weeks and a button to mark it done.
 - **Week:** a timetable from 6am to 10pm. Type "Gym every Monday 6:30am" or drag a block to move it. Then a review that rates six parts of your life.
 - **Tasks:** a board with To do, Doing and Done. Type "Send the deck Friday #Launch !" and it's filed in a project, dated and marked high priority. Drag cards, or see everything by date. What's due shows on Today and in your week.
 - **Calendar:** bring in a file from Google, Apple or Outlook, or send your week the other way.
