@@ -973,7 +973,7 @@ function gate() {
   if (me.name && !setup.name) { setup.name = inName.value = str(me.name, 24); show(); } // back from Google
   $("#back").onclick = () => turn(at - 1); turn(me.state ? 1 : 0); first = -1;
   $("#google").hidden = $("#or").hidden = $("#googlenote").hidden = IN_APP || !BUILD.google; // Google won't sign people in inside another app's browser
-  $("#google").onclick = () => { logEvent("dashboard_2027_google"); flag("setup", JSON.stringify(setup)); location.href = BUILD.google; };
+  $("#outside").hidden = !(IN_APP && BUILD.google); $("#google").onclick = () => { logEvent("dashboard_2027_google"); flag("setup", JSON.stringify(setup)); location.href = BUILD.google; };
   $("#again button").onclick = () => { scrollTo({top: 0, behavior: "smooth"}); (at ? button : inName).focus({preventScroll: true}); };
   /** Cloudflare's bot check. It loads once someone starts typing, and shows a box only if it isn't sure. Without it they still get in, and confirm by email. */
   let token = "", asking = false, widget = null, settle, checked = new Promise(ok => { settle = ok; }), begun = false;

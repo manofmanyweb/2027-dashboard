@@ -60,7 +60,7 @@ Changes wait inside the file and are merged in when you open or reload it, so no
 
 ### Gmail and Google Calendar
 
-The dashboard has no Google sign-in. If your assistant can already read your email and calendar, as Claude can once you connect them, ask it: "Look through my Gmail and Google Calendar for the next two weeks. Show me what belongs in my 2027 dashboard, then add what I pick." It shows you a list first, and is told never to send, change or answer anything.
+Your saved dashboard has no Google sign-in. If your assistant can already read your email and calendar, as Claude can once you connect them, ask it: "Look through my Gmail and Google Calendar for the next two weeks. Show me what belongs in my 2027 dashboard, then add what I pick." It shows you a list first, and is told never to send, change or answer anything.
 
 If there's more than one person's dashboard in the folder, the connector asks which is yours.
 
