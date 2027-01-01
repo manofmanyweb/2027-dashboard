@@ -107,7 +107,7 @@ const task = shape({t: text(90), d: yes}), PLAN = shape({
   goals: listOf(12, shape({name: text(60), why: text(120), by: amount, steps: listOf(12, task)})), habits: listOf(5, shape({name: text(40), cue: text(60), on: listOf(7, amount), days: byDate(yes)})),
   numbers: listOf(4, shape({name: text(40), now: amount, target: amount, step: amount})), blocks: listOf(600, shape({title: text(60), date, start: amount, len: amount, weekly: yes, all: yes, did: byDate(yes)})),
   tasks: listOf(400, shape({t: text(90), project: text(30), at: text(5), hi: yes, by: date, on: date, note: text(400), again: text(9)})),
-  days: byDate(shape({top: listOf(3, task), water: amount, sleep: amount, move: amount, km: amount, pages: amount, mood: amount, energy: amount, focus: amount, line: text(240)})),
+  days: byDate(shape({top: listOf(3, task), water: amount, sleep: amount, bed: amount, move: amount, km: amount, pages: amount, mood: amount, energy: amount, focus: amount, line: text(240)})),
   reviews: byDate(shape({rates: listOf(8, amount), focus: text(90), well: text(400), change: text(400)})), dump: listOf(40, text(90)), spends: listOf(2000, shape({t: text(40), n: amount, date})),
   shelf: listOf(200, shape({t: text(80), date})), quits: listOf(6, shape({name: text(40), since: date})), notes: listOf(60, shape({title: text(80), text: text(6000)}))});
 const now = d => { const p = structuredClone(d.plan); for (const k of ["goals", "habits", "numbers", "blocks", "tasks"]) p[k] ||= []; applyAsks(p, d.asks); return p; };

@@ -84,7 +84,7 @@ function clean(p) {
     .map(n => ({name: str(n.name, 40), now: num(n.now, 0), target: num(n.target, 10) || 10, step: num(n.step, 1) || 1}));
   const task = t => ({t: str(t && t.t, 90), d: !!t && t.d === true});
   const keyed = (o, f) => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).filter(([k, v]) => DAY.test(k) && v && typeof v === "object").slice(-800).map(([k, v]) => [k, f(v)]));
-  const daysIn = keyed(p.days, v => ({top: [0, 1, 2].map(i => task(list(v.top)[i])), water: Math.min(20, Math.round(num(v.water, 0))), sleep: Math.min(16, num(v.sleep, 0)), move: Math.min(999, Math.round(num(v.move, 0))), pages: Math.min(999, Math.round(num(v.pages, 0))), mood: Math.min(5, Math.round(num(v.mood, 0))), energy: Math.min(5, Math.round(num(v.energy, 0))), focus: Math.min(1440, Math.round(num(v.focus, 0))), line: str(v.line, 240), ...num(v.km, 0) && {km: Math.min(500, Math.round(num(v.km, 0) * 10) / 10)}, ...v.easy === true && {easy: true}}));
+  const daysIn = keyed(p.days, v => ({top: [0, 1, 2].map(i => task(list(v.top)[i])), water: Math.min(20, Math.round(num(v.water, 0))), sleep: Math.min(16, num(v.sleep, 0)), ...num(v.bed, 0) ? {bed: Math.min(1440, Math.round(num(v.bed, 0)))} : {}, move: Math.min(999, Math.round(num(v.move, 0))), pages: Math.min(999, Math.round(num(v.pages, 0))), mood: Math.min(5, Math.round(num(v.mood, 0))), energy: Math.min(5, Math.round(num(v.energy, 0))), focus: Math.min(1440, Math.round(num(v.focus, 0))), line: str(v.line, 240), ...num(v.km, 0) && {km: Math.min(500, Math.round(num(v.km, 0) * 10) / 10)}, ...v.easy === true && {easy: true}}));
   const blocks = list(p.blocks).filter(b => b && str(b.title, 60) && DAY.test(b.date)).slice(0, 600).map(b => {
     const start = Math.max(FIRST, Math.min(LAST - 30, Math.round(num(b.start, 540) / 30) * 30));
     return {title: str(b.title, 60), date: b.date, start, len: Math.max(30, Math.min(LAST - start, Math.round(num(b.len, 60) / 30) * 30)), weekly: b.weekly === true, all: b.all === true, did: Object.fromEntries(Object.keys(b.did || {}).filter(k => DAY.test(k)).slice(-400).map(k => [k, 1]))};
@@ -340,27 +340,6 @@ function drawPlan() {
   $("#plan ol").replaceChildren(...owed.length ? [el("li", {className: "part", textContent: "Due"}), ...owed.map(t => el("li", {className: `owed${t.at === "done" ? " past" : ""}`}, el("time", {textContent: isLate(t) ? "Late" : live ? "Today" : ""}), el("button", {type: "button", onclick: () => editTask(t)}, el("span", {textContent: t.t, className: t.at === "done" ? "done" : ""}), t.project ? el("small", {textContent: t.project}) : null), check(t.at === "done", `Done: ${t.t}`, () => { stage(t, t.at === "done" ? "todo" : "done"); commit(); focusOn(`#plan [aria-label="${CSS.escape(`Done: ${t.t}`)}"]`); })))] : [], ...list.length ? list.flatMap(b => [...label(b) && label(b) !== part ? [el("li", {className: "part", textContent: part = label(b)})] : [], el("li", {className: `${b === next ? "now" : ""} ${b.did[key] ? "past" : ""}`}, el("time", {textContent: b.all ? "All day" : clock(b.start)}), el("button", {type: "button", onclick: () => editBlock(b)}, el("span", {textContent: b.title, className: b.did[key] ? "done" : ""}), b.all ? null : el("small", {textContent: length(b.len) + (b.weekly ? ", every week" : "")})),
     ...b.all ? [] : [check(!!b.did[key], `Done: ${b.title}, ${clock(b.start)}`, () => { b.did[key] ? delete b.did[key] : b.did[key] = 1; commit(); focusOn(`#plan [aria-label="${CSS.escape(`Done: ${b.title}, ${clock(b.start)}`)}"]`); })])]) : owed.length ? [] : [el("li", {className: "quiet", textContent: "Nothing booked yet."})]);
 }
-/** One glass, kept in place, so the water moves rather than jumps. */
-function drawWater() {
-  const key = iso(cursor()), n = peek(key).water, box = $("#water .low");
-  if (!$("svg", box)) {
-    const clip = SVG("clipPath", {id: "glass"}, SVG("path", {d: "M14 8H102L93 138Q92 146 84 146H32Q24 146 23 138Z"}));
-    const oval = (cy, rx, more) => SVG("ellipse", {cx: 58, cy, rx, ry: rx * .17, ...more});
-    const svg = SVG("svg", {viewBox: "-2 -4 120 158", class: "glass", role: "button", tabindex: 0, "aria-label": "Pour a glass"}, clip, SVG("defs", {}, SVG("linearGradient", {id: "shade"}, ...[[0, .1], [.18, .5], [.3, .08], [.8, .05], [1, .4]].map(([o, a]) => SVG("stop", {offset: o, "stop-color": "currentColor", "stop-opacity": a})))),
-      SVG("g", {"clip-path": "url(#glass)"}, SVG("g", {class: "level"}, SVG("rect", {x: -60, y: 0, width: 240, height: 170, fill: "var(--accent)"}), oval(0, 47, {class: "skin"}), ...[[34, 3, 0], [62, 4.5, 1.6], [80, 2.5, 3.1]].map(([cx, r, d]) => SVG("circle", {cx, cy: 128, r, class: "bubble", style: `animation-delay:${d}s`})))), SVG("path", {d: "M10 8L21 138Q22 146 32 147.500Q58 151 84 147.500Q94 146 95 138L106 8", fill: "url(#shade)", stroke: "currentColor", "stroke-width": 2}), oval(8, 48, {fill: "none", stroke: "currentColor", "stroke-width": 2}), SVG("path", {d: "M22 24L29 118", stroke: "currentColor", "stroke-width": 4, "stroke-linecap": "round", opacity: .5}));
-    const change = k => () => { const x = dayFor(iso(cursor())); x.water = Math.max(0, Math.min(20, x.water + k)); if (k > 0) pour(); commit(); if (k > 0 && x.water === plan.water) sparks($("#water .glass"), accent(), 18); };
-    box.replaceChildren(svg, el("div", {className: "stepper"}, act("\u2212", change(-1), "One glass less"), act("+", change(1), "One more glass")));
-    svg.onclick = change(1); svg.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); change(1)(); } };
-    $(".level", box).style.transform = "translateY(150px)"; void box.offsetWidth;
-  }
-  roll($("#water b"), "water", n); $("#water .figure small").textContent = `of ${plan.water} glasses`; $("#water .dots").replaceChildren(...Array.from({length: plan.water}, (_, i) => el("i", {className: i < n ? "on" : ""})));
-  $(".level", box).style.transform = `translateY(${146 - Math.min(1, n / plan.water) * 120}px)`;
-}
-function pour() {
-  if (still.matches) return;
-  const d = SVG("path", {d: "M58 -14q7 10 0 15q-7 -5 0 -15", fill: "var(--accent)"}); $("#water svg").append(d);
-  d.animate([{transform: "translateY(-16px)", opacity: 0}, {opacity: 1, offset: .25}, {transform: "translateY(90px)", opacity: 1}], {duration: 420, easing: "ease-in"}).onfinish = () => d.remove();
-}
 /** The chart colours as a paint for lines, in the drawing's own units, so a flat line still shows. */
 const burn = (id, x1, y1, x2, y2) => SVG("linearGradient", {id, gradientUnits: "userSpaceOnUse", x1, y1, x2, y2}, ...[0, .55, 1].map((o, i) => SVG("stop", {offset: o, "stop-color": `var(--c${i + 1})`})));
 /** A smooth line through the points it has, in a 100 by 100 box. */
@@ -369,25 +348,10 @@ function curve(list) {
   const d = q.map(([x, y], i) => i ? `C${(q[i - 1][0] + x) / 2} ${q[i - 1][1]} ${(q[i - 1][0] + x) / 2} ${y} ${x} ${y}` : `M${x} ${y}`).join("");
   return SVG("svg", {viewBox: "0 0 100 100", preserveAspectRatio: "none", class: "curve", "aria-hidden": "true"}, SVG("defs", {}, SVG("linearGradient", {id: "fade", x2: 0, y2: 1}, SVG("stop", {offset: 0, "stop-color": "var(--mark)", "stop-opacity": .5}), SVG("stop", {offset: 1, "stop-color": "var(--mark)", "stop-opacity": 0})), burn("heatline", 0, 0, 100, 0)), SVG("path", {d: `${d}V100H${q[0][0]}Z`, fill: "url(#fade)"}), SVG("path", {d, class: "beam", fill: "none"}));
 }
-function drawSleep() {
-  const d = cursor(), key = iso(d), h = peek(key).sleep, nights = [6, 5, 4, 3, 2, 1, 0].map(n => peek(iso(shift(d, -n))).sleep), got = nights.filter(Boolean);
-  const step = (k, sign, label) => act(sign, () => { const x = dayFor(key); x.sleep = h ? Math.max(0, Math.min(16, h + k)) : k > 0 ? 7 : 0; commit(); focusOn(`#sleep .stepper button:nth-child(${k < 0 ? 1 : 2})`); }, label);
-  roll($("#sleep b"), "sleep", h, v => v || "0"); $("#sleep .figure small").textContent = got.length > 1 ? `hours, ${+(got.reduce((a, b) => a + b) / got.length).toFixed(1)} on average` : "hours last night";
-  $("#sleep .low").replaceChildren(el("div", {className: "bars", style: `--goal:${plan.rest * 8}`, role: "img", "aria-label": `Last seven nights: ${nights.map(n => n || "none").join(", ")}`}, ...nights.map((n, i) => glide(el("i", {className: i === 6 ? "on" : ""}), "night" + i, Math.min(100, n * 8), v => ({height: `${v}%`}))), curve(nights.map(n => Math.min(100, n * 8)))),
-    el("div", {className: "stepper"}, step(-.5, "\u2212", "Half an hour less"), step(.5, "+", "Half an hour more"))); comet($("#sleep .bars"), nights.map(n => Math.min(100, n * 8)));
-}
 const added = (id, field, k, unit, undo) => toast(`${plural(k, unit.replace(/s$/, ""))} added`, undo);
 function adders(id, field, goal, steps, unit) {
   const key = iso(cursor());
   return el("div", {className: "stepper"}, ...steps.map((k, i) => { const b = act(`+${k}`, () => { const x = dayFor(key), old = x[field]; x[field] = Math.min(999, old + k); commit(); if (old < goal && x[field] >= goal) sparks($(`#${id} .low`), accent(), 18); focusOn(`#${id} .stepper button:nth-child(${i + 1})`); added(id, field, k, unit, () => { x[field] = old; }); }, `Add ${k} ${unit}`); b.className = "wide"; return b; }));
-}
-/** A ring for the day's minutes. Drag round it, or tap to add. */
-function drawMove() {
-  const n = peek(iso(cursor())).move, low = $("#move-w .low"), c = {cx: 60, cy: 60, r: 50, fill: "none", stroke: "currentColor", "stroke-width": 9}, arc = SVG("circle", {...c, pathLength: 100, class: "arc", "stroke-linecap": "round", transform: "rotate(-90 60 60)"}), v = Math.min(100, n / plan.move * 100), knob = SVG("g", {}, SVG("circle", {cx: 60, cy: 10, r: 9, class: "knob"}));
-  glide(arc, "movebar", v, v => ({strokeDasharray: `${v} 100`, opacity: v ? 1 : 0})); glide(knob, "moveknob", v * 3.6, v => ({transform: `rotate(${v}deg)`}));
-  knob.prepend(SVG("circle", {cx: 60, cy: 10, r: 9, class: "echo"})); roll($("#move-w b"), "move", n); $("#move-w .figure small").textContent = `of ${plan.move} min`;
-  const dial = $(".dial", low), svg = SVG("svg", {viewBox: "0 0 120 120", "aria-hidden": "true"}, SVG("defs", {}, burn("sweep", 104, 20, 12, 92)), SVG("circle", {...c, opacity: .1}), arc, knob); $("svg", dial).replaceWith(svg);
-  $(".rest", low).replaceChildren(adders("move-w", "move", plan.move, [10, 5], "minutes"));
 }
 function drawReading() {
   const n = peek(iso(cursor())).pages; roll($("#reading b"), "pages", n); $("#reading .figure small").textContent = `of ${plan.pages} pages`;
@@ -402,15 +366,6 @@ function runs(h, keys) {
   let n = 0, best = 0, since = 9, before = 0; const trail = [];
   for (const k of keys) { if (!due(h, dateOf(k)) || !h.days[k] && plan.days[k]?.easy) { since++; trail.push(0); continue; } before = n; if (h.days[k]) { n++; since++; } else if (n && since > 6) since = 0; else { n = 0; since = 9; } best = Math.max(best, n); trail.push(h.days[k] ? n : 0); }
   return {best, trail, now: keys.length && !h.days[keys.at(-1)] && !plan.days[keys.at(-1)]?.easy && due(h, dateOf(keys.at(-1))) ? before : n};
-}
-/** Things you set by dragging: last night's sleep, today's minutes */
-function dials() {
-  const hold = (box, hit, move) => box.addEventListener("pointerdown", e => {
-    if (e.button || !hit(e)) return; e.preventDefault(); const r = $(hit(e), box).getBoundingClientRect(), go = m => move((m.clientX - r.left) / r.width, (m.clientY - r.top) / r.height), end = () => { removeEventListener("pointermove", go); removeEventListener("pointerup", end); removeEventListener("pointercancel", end); document.body.classList.remove("held"); commit(); };
-    document.body.classList.add("held"); addEventListener("pointermove", go); addEventListener("pointerup", end); addEventListener("pointercancel", end); go(e);
-  });
-  hold($("#sleep .low"), e => (e.pointerType === "mouse" ? e.target.closest(".bars") : e.target.matches(".bars i.on")) && ".bars", (x, y) => { dayFor(iso(cursor())).sleep = Math.max(0, Math.min(12, Math.round((1 - y) * 25) / 2)); drawSleep(); });
-  hold($("#move-w .low"), e => e.target.closest(".dial") && ".dial", (x, y) => { const d = dayFor(iso(cursor())), a = ((Math.atan2(x - .5, .5 - y) / Math.PI * 180) + 360) % 360, old = Math.min(1, d.move / plan.move); let v = a / 360; if (Math.hypot(x - .5, y - .5) < .14) return; if (old > .75 && v < .25) v = 1; else if (old < .25 && v > .75) v = 0; d.move = Math.round(v * plan.move); drawMove(); });
 }
 const streak = (h, d) => runs(h, Array.from({length: 366}, (_, i) => iso(shift(d, i - 365)))), run = (h, d) => streak(h, d).now;
 function drawHabits() {
@@ -481,7 +436,7 @@ function add(text) {
 }
 /** Tap an example to see where it goes. */
 function samples() {
-  for (const [box, list] of [["#dump .try", ["Ring Mum Saturday 10am", "Coffee $6", "Slept 7.5 hours, read 20 pages"]], ["#view-week .try", ["Yoga every Tue and Thu 7am", "Dinner Saturday 7:30pm for 2 hours", "Jo\u2019s birthday 20 Jan"]], ["#view-tasks .try", ["Send the deck Friday #Launch !", "Book flights 20 June #Japan"]]]) $(box).replaceChildren(...list.map(t => act(t, () => { const f = box === "#dump .try" ? $("#dump textarea") : $(box.replace(".try", ".quick input")); f.value = box === "#dump .try" ? [f.value.trim(), t].filter(Boolean).join("\n") : t; f.focus(); })));
+  for (const [box, list] of [["#dump .try", ["Ring Mum Saturday 10am", "Coffee $6", "Slept 7.5 hours, read 20 pages"]], ["#view-week .try", ["Yoga every Tue and Thu 7am", "Dinner Saturday 7:30pm for 2 hours", "Jo\u2019s birthday 20 Jan"]], ["#view-tasks .try", ["Send the deck Friday #Launch !", "Book flights 20 June #Japan"]]]) $(box).replaceChildren(...list.map(t => act(t, () => { const f = box === "#dump .try" ? $("#dump textarea") : $(box.replace(".try", ".quick input")); f.value = box === "#dump .try" ? [f.value.trim(), t].filter(Boolean).join("\n") : t; f.dispatchEvent(new Event("input", {bubbles: true})); f.focus(); })));
 }
 /** Say it instead. The browser does the listening. */
 function listen() {
@@ -850,7 +805,7 @@ function openMenu() {
   const box = $("#menu"), item = (title, words, go) => el("li", {}, el("button", {type: "button", onclick: () => { box.close(); go(); }}, el("b", {textContent: title}), el("span", {className: "small", textContent: words})));
   box.firstElementChild.replaceChildren(el("ul", {}, item("Settings", "Your name, look, habits and what shows on Today", openSettings), item("Reminders", "Alerts in your own calendar", openNudges),
     ONLINE ? item("Save or put it on your phone", "Download your copy, or add it to your Home Screen", openKeep) : item("Save a copy", "It saves itself as you go. This downloads a spare, or one to move to another device", saveCopy),
-    item("Connect your AI", "Let it plan your week and update this for you", openAI), ...BUILD.repo ? [item("Change anything with AI", "Get the code, and have your AI redesign it", openRemake)] : []),
+    item("Make a phone widget", "Claude builds one from your habits and goals", openWidget), item("Connect your AI", "Let it plan your week and update this for you", openAI), ...BUILD.repo ? [item("Change anything with AI", "Get the code, and have your AI redesign it", openRemake)] : []),
     el("button", {type: "button", className: "x", textContent: "Close", onclick: () => box.close()}));
   box.showModal();
 }
@@ -968,7 +923,7 @@ const who = () => { try { return JSON.parse(flag("who")) || {}; } catch { return
 const logEvent = (event, more) => (window.dataLayer = window.dataLayer || []).push({event, ...more});
 /** Posts to the site. Phones on one network can share a limit, so a busy answer waits and tries twice more. */
 async function post(url, body, busy = () => {}) {
-  const send = () => fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)}); let r = await send();
+  const send = () => fetch(url, {method: "POST", keepalive: true, headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)}); let r = await send();
   for (let i = 0; r.status === 429 && i < 2; i++) { busy(); await new Promise(ok => setTimeout(ok, Math.min(60, +r.headers.get("Retry-After") || 20) * 1e3 + Math.random() * 1500)); r = await send(); }
   return {status: r.status, ...await r.json().catch(() => ({}))};
 }
@@ -1014,8 +969,9 @@ function gate() {
     } catch { settle(); }
   };
   inName.addEventListener("input", check); inMail.addEventListener("focus", check);
+  document.addEventListener("visibilitychange", () => { if (document.hidden && joining) settle(); }); // leaving: send the sign-up now, checked or not
   const human = async () => {
-    if (!BUILD.check) return ""; check(); const wait = s => Promise.race([checked, new Promise(ok => setTimeout(ok, s * 1e3))]); await wait(5);
+    if (!BUILD.check) return ""; check(); const wait = s => Promise.race([checked, new Promise(ok => setTimeout(ok, s * 1e3))]); await wait(20); // they are answering the questions meanwhile
     if (asking && !token) await wait(60); return token;
   };
   const spent = () => { token = ""; if (widget !== null) { checked = new Promise(ok => { settle = ok; }); turnstile.reset(widget); } };
@@ -1078,7 +1034,7 @@ if (VIEWS[query.get("view")]) view = query.get("view"); else if (STANDALONE && P
 $("#mode").onclick = () => wash(flip); $("#more").onclick = openMenu; $("#keepit").hidden = !ONLINE; $("#share").onclick = () => openPicture(); $("#month-pic").onclick = openMonth; $("#replay").onclick = replay; $("#keepit").onclick = openKeep; $("#addgoal").onclick = () => editGoal(); $("#withai").onclick = async () => { await copy(PROMPT() + soFar()); toast("Copied, with your word, ratings and goals. Paste it into Claude or any assistant."); };
 for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", e => { if (e.target === d) d.close(); });
 for (const f of document.querySelectorAll(".quick")) f.onsubmit = e => { e.preventDefault(); const i = $("input", f); if (f.closest("#money")) { const m = /^(.*?)\s*\$?(\d+(?:\.\d{1,2})?)$/.exec(i.value.trim()); if (!m?.[1]) return toast("Write what it was and how much, such as Coffee 6."); add(`${m[1]} $${m[2]}`); } else if (f.closest("#view-tasks")) addTasks(i.value); else add(i.value); i.value = ""; i.focus(); };
-$("#dump form").onsubmit = e => { e.preventDefault(); const t = $("#dump textarea"); add(t.value); t.value = ""; };
+$("#dump form").onsubmit = e => { e.preventDefault(); const t = $("#dump textarea"), chips = [...document.querySelectorAll("#dump .guess .chip")]; guess.last = guess(t.value); send(chips); add(t.value); t.value = ""; drawGuess(); }; $("#dump textarea").addEventListener("input", drawGuess);
 addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || still.matches) return; const r = document.documentElement.style; r.setProperty("--px", (e.clientX / innerWidth - .5).toFixed(3)); r.setProperty("--py", (e.clientY / innerHeight - .5).toFixed(3)); const w = e.target.closest?.(".w"); if (w) { const b = w.getBoundingClientRect(); w.style.setProperty("--mx", e.clientX - b.left + "px"); w.style.setProperty("--my", e.clientY - b.top + "px"); if (!w.classList.contains("wide") && !document.body.classList.contains("held")) { w.style.setProperty("--ry", ((e.clientX - b.left) / b.width - .5).toFixed(3)); w.style.setProperty("--rx", (.5 - (e.clientY - b.top) / b.height).toFixed(3)); } } });
 document.addEventListener("pointerout", e => { const w = e.target.closest?.(".w"); if (w && !w.contains(e.relatedTarget)) { w.style.setProperty("--rx", 0); w.style.setProperty("--ry", 0); } });
 addEventListener("keydown", e => { if (e.key !== "/" || e.metaKey || e.ctrlKey || gated() || $("dialog[open]") || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return; e.preventDefault(); if (view !== "today" || !shown("dump")) go("today"); $("#dump textarea").focus(); });

@@ -28,6 +28,7 @@ Garmin, Strava, Apple Health, Google Health and Fitbit all have their own export
 | `code/tasks.js` | The task board |
 | `code/cal.js` | Calendar files, and the steps for connecting an AI |
 | `code/live.js`, `code/glass.js` | Charts, moving type and the glass effect |
+| `code/objects.js` | The water glass, the sleep dial, the lap of towers, and the chips that show what your words will become |
 | `code/nudge.js` | Reminders and shareable pictures |
 | `code/talk.js`, `code/says.js`, `code/train.js` | Typing it how you'd say it, what the year says, training |
 | `code/asks.js` | Every change an AI can make to a plan, and the checks on each |

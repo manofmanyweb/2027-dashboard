@@ -99,6 +99,26 @@ function ways() {
     made: way("What it\u2019s built with", ["Plain HTML, CSS and JavaScript in one file. There\u2019s no framework, nothing to build and no server behind it, so you can open the file in a text editor and change whatever you like."], ...slug ? [el("a", {className: "txt", href: BUILD.repo, target: "_blank", rel: "noopener", textContent: "See the code on GitHub", onclick: e => { if (BUILD.preview) { e.preventDefault(); toast("The code isn\u2019t public yet."); } }})] : [])
   };
 }
+/** Words for Claude's own Home Screen widgets, with their habits, goals and colours already filled in. */
+function widgetPrompt() {
+  const phone = /Android/.test(navigator.userAgent) ? "Android phone" : IOS ? "iPhone" : "phone", [, ground, ink] = LOOKS[plan.look] || LOOKS.white, colour = plan.accent === "ink" ? ink : (ACCENTS[plan.accent] || [])[1] || "#F2703D";
+  const days = h => h.on.every(Boolean) ? "every day" : WDAYS.filter((_, i) => h.on[i]).map(d => d[0].toUpperCase() + d.slice(1)).join(", "), next = g => (g.steps.find(t => !t.d) || {}).t;
+  const goals = plan.goals.filter(g => !g.steps.length || next(g)).slice(0, 3);
+  return [`Make me a Home Screen widget for the Claude app on my ${phone}, called "My 2027". I want a real widget, not a web page. Everything you need is here, so build it without asking me questions.`,
+    `HABITS, one tick each\n${plan.habits.map(h => `- ${h.name} (${days(h)})`).join("\n") || "- Walk outside (every day)"}\n- Water: ${plan.water} glasses, with plus and minus`,
+    goals.length && `GOALS, to read only\n${goals.map(g => `- ${g.name}, by ${MONTHS[g.by]}${next(g) ? `. Next step: ${next(g)}` : ""}`).join("\n")}`,
+    "HOW IT WORKS\n- Only show a habit on the days it\u2019s due.\n- A new day starts at midnight where I am. A second tap undoes a tick.\n- A good day is when every habit due is ticked and the water is done. Count good days in 2027, and never take one away for a missed day.\n- Start at zero, with no made-up numbers.",
+    `SIZES\n- Small: days left in 2027 as one big number, and today\u2019s ticks as a row of dots.\n- Medium: days left on one side, today\u2019s habits to tick on the other.\n- Large: days left, the habits, the water${goals.length ? ", then my next goal and its next step" : ""}, and 2027 as a grid of small dots, one a day, that fills in on good days.`,
+    `LOOK\n- Flat ${ground} background, ${ink} text, and ${colour} only for what\u2019s done.\n- One very large, bold number. Everything else small and quiet, with plenty of space.\n- No slogans, no emoji and no green.`].filter(Boolean).join("\n\n");
+}
+function openWidget() {
+  const box = $("#keep"), text = widgetPrompt(), go = el("a", {className: "solid", href: "https://claude.ai/new?q=" + encodeURIComponent(text), target: "_blank", rel: "noopener", textContent: "Open in Claude", onclick: () => logEvent("dashboard_2027_widget")});
+  box.firstElementChild.replaceChildren(el("h2", {textContent: "2027 on your Home Screen"}), el("p", {textContent: "Claude can make you a widget with your habits, your goals and the days left. Your words and colours are already in the prompt."}),
+    el("p", {className: "small", style: "margin-top:10px", textContent: "This puts these habits and goals in a Claude chat, so take out anything private first. You need the latest Claude app and a plan that includes widgets. The widget keeps its own ticks and won\u2019t change your dashboard."}),
+    el("div", {className: "choice"}, el("h3", {textContent: "How to do it"}), el("ol", {}, ...[PHONE ? "Tap Open in Claude, then send it" : "Copy the prompt and send it to Claude on your phone", "Claude builds it and tells you how to add it", "Tick things off from your Home Screen"].map(t => el("li", {textContent: t}))), ...PHONE ? [el("div", {className: "acts"}, go)] : [], codeBox(text, "Words for Claude about your widget")),
+    el("button", {type: "button", className: "x", textContent: "Back to my dashboard", onclick: () => box.close()}));
+  if (!box.open) box.showModal(); box.scrollTop = 0;
+}
 /** Their own assistant, working on their own file. The kit is two downloads; nothing goes through us. */
 function openAI() {
   const box = $("#keep"), w = ways();

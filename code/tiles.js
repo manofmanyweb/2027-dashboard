@@ -38,7 +38,7 @@ function tileSides(id) {
     return [{name: "Tasks", body: size => rows(order, size, "Nothing to do.")}, {name: "Doing now", body: size => rows(doing, size, "Nothing started.")}];
   }
   if (id === "score") return [figure("score", "Today", Math.round(done / all * 100), `${done} of ${all} done`, {part: done / all, week: week7(k => { const [a, b] = score(k); return a / b * 100; }), show: n => `${n}%`}), figure("good", "Good days", goodDays(), "so far this year", {part: goodDays() / 365}), figure("left", "2027", left, "days left", {part: (365 - left) / 365})];
-  if (id === "water") return daily("water", "Water", plan.water, "glasses", 1, 20);
+  if (id === "water") return daily("water", "Water", plan.water, "glasses", 1, 20).map(f => ({...f, cls: "wet", body: size => [...f.body(size), glide(el("div", {className: "sea", "aria-hidden": "true"}, el("i"), el("i")), "t-sea", Math.min(100, d.water / plan.water * 100), v => ({height: `${v * .86}%`}))]}));
   if (id === "move") return daily("move", "Move", plan.move, "min", 10, 999);
   if (id === "train") { const n = toRace(), w = loads(7), km = byKm(w); return [...n === null ? [] : [{...figure("race", plan.race.name, Math.max(0, n), raceLine(n))}], figure("load", "This week", km ? w[6].km : w[6].min, km ? "km" : "minutes", {week: w.map(x => km ? x.km : x.min), show: tidy}), ...n === null ? [{name: "Training", body: () => [act("What for?", editRace)]}] : []]; }
   if (id === "pages") return daily("pages", plan.book || "Reading", plan.pages, "pages", 5, 999);

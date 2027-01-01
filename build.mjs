@@ -13,7 +13,7 @@ const put = (text, parts) => Object.entries(parts).reduce((t, [k, v]) => t.split
 const safe = s => s.replaceAll("</", "<\\/");
 
 const css = put(read("style.css"), {WIDE: inside("type-wide.woff2"), TALL: inside("type-tall.woff2"), DOTS: inside("type-dots.woff2"), FONT: inside("hanken-grotesk-latin-wght-normal.woff2"), MONO: inside("mom-monogram-black.svg"), WORD: inside("mom-wordmark-black.svg")});
-const js = put(read("app.js").replace("/*PICS*/{}/**/", JSON.stringify(Object.fromEntries(fs.readdirSync(path.join(HERE, "code/assets/goals")).filter(f => f.endsWith(".webp")).sort().map(f => [f.slice(0, -5), inside("goals/" + f)])))), {ASKS: read("asks.js"), GLASS: ["glass", "live", "tiles", "says", "tasks", "cal", "nudge", "talk", "train", "bridge"].map(f => read(f + ".js")).join("")});
+const js = put(read("app.js").replace("/*PICS*/{}/**/", JSON.stringify(Object.fromEntries(fs.readdirSync(path.join(HERE, "code/assets/goals")).filter(f => f.endsWith(".webp")).sort().map(f => [f.slice(0, -5), inside("goals/" + f)])))), {ASKS: read("asks.js"), GLASS: ["glass", "objects", "live", "tiles", "says", "tasks", "cal", "nudge", "talk", "train", "bridge"].map(f => read(f + ".js")).join("")});
 const settings = JSON.parse(read("settings.json"));
 fs.writeFileSync(out, put(read("index.html"), {CSS: css, HEAD: `<link rel="icon" href="${inside("mom-monogram-black.svg")}">`, DATA: safe(JSON.stringify(settings.data, null, 1)), BUILD: safe(JSON.stringify(settings.build)), JS: js}));
 console.log(`Wrote ${out}. Open it in a browser.`);
